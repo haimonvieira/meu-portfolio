@@ -2069,3 +2069,18 @@ textarea.form-input::-webkit-resizer { display: none; }
 
 .cv-btn:hover,
 .cv-btn:focus-visible { background: var(--bg-gradient-yellow-1); color: var(--smoky-black); }
+
+/* formulário: honeypot e status */
+.form-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.form-status {
+  margin-top: 15px;
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  color: var(--light-gray);
+  text-align: right;
+}
+
+.form-status:empty { display: none; }
+.form-status[data-type="success"] { color: hsl(140, 55%, 60%); }
+.form-status[data-type="error"] { color: hsl(0, 70%, 68%); }

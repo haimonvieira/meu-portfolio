@@ -96,10 +96,18 @@ filterBtn.forEach(function (btn) {
 });
 
 
-// formulário de contato (abre o cliente de e-mail)
+// formulário de contato (envio via FormSubmit)
 const form = document.querySelector("[data-form]");
 const formInputs = document.querySelectorAll("[data-form-input]");
 const formBtn = document.querySelector("[data-form-btn]");
+const formBtnText = formBtn.querySelector("span");
+const formStatus = document.querySelector("[data-form-status]");
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/haimoncuglercontato@gmail.com";
+
+const setStatus = function (text, type) {
+  formStatus.textContent = text;
+  formStatus.dataset.type = type || "";
+};
 
 formInputs.forEach(function (input) {
   input.addEventListener("input", function () {
@@ -107,12 +115,45 @@ formInputs.forEach(function (input) {
   });
 });
 
-form.addEventListener("submit", function (e) {
+form.addEventListener("submit", async function (e) {
   e.preventDefault();
+  if (!form.checkValidity()) return;
+
   const data = new FormData(form);
-  const subject = encodeURIComponent("Contato pelo portfólio - " + data.get("fullname"));
-  const body = encodeURIComponent(data.get("message") + "\n\n" + data.get("fullname") + " <" + data.get("email") + ">");
-  window.location.href = "mailto:haimoncuglercontato@gmail.com?subject=" + subject + "&body=" + body;
+  if (data.get("_honey")) return; // bot
+
+  formBtn.setAttribute("disabled", "");
+  formBtnText.textContent = "Enviando...";
+  setStatus("");
+
+  try {
+    const response = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        nome: data.get("fullname"),
+        email: data.get("email"),
+        mensagem: data.get("message"),
+        _replyto: data.get("email"),
+        _subject: "Portfólio: nova mensagem de " + data.get("fullname"),
+        _template: "table",
+        _captcha: "false"
+      })
+    });
+    const result = await response.json().catch(function () { return {}; });
+
+    if (response.ok && String(result.success) === "true") {
+      form.reset();
+      setStatus("Mensagem enviada! Vou responder no seu e-mail em breve.", "success");
+    } else {
+      throw new Error(result.message || "Falha no envio");
+    }
+  } catch (err) {
+    setStatus("Não foi possível enviar agora. Escreva direto para haimoncuglercontato@gmail.com.", "error");
+    formBtn.removeAttribute("disabled");
+  } finally {
+    formBtnText.textContent = "Enviar mensagem";
+  }
 });
 
 

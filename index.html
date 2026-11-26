@@ -860,10 +860,14 @@
 
             <textarea name="message" class="form-input" placeholder="Sua mensagem" required data-form-input></textarea>
 
+            <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
             <button class="form-btn" type="submit" disabled data-form-btn>
               <i class="ph ph-paper-plane-tilt"></i>
               <span>Enviar mensagem</span>
             </button>
+
+            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
 
           </form>
 
