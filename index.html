@@ -1,109 +1,882 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Portfolio</title>
-  <link rel="stylesheet" href="styles/style.css" />
-  <link rel="shortcut icon" type="imagex/png" href="assets/icons/icon-website.ico">
-  <script src="scripts/script.js">
-    document.addEventListener('DOMContentLoaded', () => {
-      const links = document.querySelectorAll('a');
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haimon Cugler Vieira | Portfólio</title>
+  <meta name="description"
+    content="Portfólio de Haimon Cugler Vieira, desenvolvedor back-end (Node.js, Python, Java, PHP) e estudante de Desenvolvimento de Software Multiplataforma na FATEC Registro.">
 
-      links.forEach((link) => {
-        link.addEventListener('click', (event) => {
-          event.preventDefault();
-          const url = link.getAttribute('href');
-          history.pushState(null, '', url);
-          fetchPage(url);
-        });
-      });
+  <link rel="icon" href="https://github.com/haimonvieira.png" type="image/png">
 
-      function fetchPage(url) {
-        fetch(url)
-          .then((response) => response.text())
-          .then((html) => {
-            document.body.innerHTML = html;
-            const state = { html, pageTitle: document.title, url };
-            history.pushState(state, '', url);
-          })
-          .catch((error) => console.error('Erro ao carregar a página:', error));
+  <link rel="stylesheet" href="./style.css">
 
-        // Garanta que a tag meta esteja sempre presente para manter o modo autônomo
-        const standaloneMetaTag = document.querySelector('meta[name="apple-mobile-web-app-capable"]');
-        if (!standaloneMetaTag) {
-          const newStandaloneMetaTag = document.createElement('meta');
-          newStandaloneMetaTag.name = 'apple-mobile-web-app-capable';
-          newStandaloneMetaTag.content = 'yes';
-          document.head.appendChild(newStandaloneMetaTag);
-        }
-      }
-    });
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 </head>
 
 <body>
-  <header class="cabecalho">
-    <div class="menu-inativo">
-      <div class="menu-bar" onclick="abrirMenu()">
-        <div class="menu-bar__barra barra-1"></div>
-        <div class="menu-bar__barra barra-2"></div>
-        <div class="menu-bar__barra barra-3"></div>
-      </div>
 
-      <nav class="cabecalho__menu">
-        <a class="cabecalho__menu__destaque" href="index.html">Início</a>
-        <a class="cabecalho__menu__link" href="skill.html">Habilidades</a>
-        <!-- <a class="cabecalho__menu__link">Contato</a> -->
-        <a class="cabecalho__menu__link" href="about.html">Sobre mim</a>
-        <a class="cabecalho__menu__link" href="portfolio.html">Portfólio</a>
-        <div class="modo-toggle" onclick="alternarModoEscuro()">
-          <div class="bola"></div>
+  <main>
+
+    <!-- #SIDEBAR -->
+    <aside class="sidebar" data-sidebar>
+
+      <div class="sidebar-info">
+
+        <figure class="avatar-box">
+          <img src="https://github.com/haimonvieira.png" alt="Foto de Haimon Cugler Vieira" width="80" height="80">
+        </figure>
+
+        <div class="info-content">
+          <h1 class="name" title="Haimon Cugler Vieira">Haimon Cugler Vieira</h1>
+
+          <p class="title">Desenvolvedor Back-end</p>
         </div>
-      </nav>
-    </div>
-  </header>
-  <main class="apresentacao">
-    <section class="apresentacao__conteudo">
-      <h1 class="apresentacao__conteudo__titulo">
-        Eleve seu negócio digital a outro nível
-        <span class="titulo-destaque">com um Full-stack de qualidade!</span>
-      </h1>
 
-      <p class="apresentacao__conteudo__paragrafo">
-        Olá! Sou Haimon Cugler Vieira, desenvolvedor Front-end e Back-end.
-        Vou te ajudar a colocar em prática boas
-        ideias. Vamos conversar?
-      </p>
+        <button class="info_more-btn" data-sidebar-btn>
+          <span>Mostrar contatos</span>
+          <i class="ph ph-caret-down"></i>
+        </button>
 
-      <div class="apresentacao__links">
-        <h2 class="apresentacao__links__subtitulo">Acesse minhas redes:</h2>
-        <a class="apresentacao__links__navegacao" href="https://github.com/haimonvieira">
-          <img src="assets/logo-github.png" alt="Logo do GitHub" />
-          GitHub
-        </a>
-        <a class="apresentacao__links__navegacao" href="https://linkedin.com/in/haimonvieira">
-          <img src="assets/logo-linkedin.png" alt="Logo LinkedIn" />
-          LinkedIn
-        </a>
-        <a class="apresentacao__links__navegacao" href="https://instagram.com/haimonvieira">
-          <img src="assets/logo-instagram.png" alt="Logo do instagram" />
-          Instagram
-        </a>
       </div>
-    </section>
 
-    <img class="apresentacao__perfil-inicio" src="assets/foto-perfil.jpeg" alt="Foto do autor" />
+      <div class="sidebar-info_more">
+
+        <div class="separator"></div>
+
+        <ul class="contacts-list">
+
+          <li class="contact-item">
+            <div class="icon-box"><i class="ph ph-envelope-simple"></i></div>
+            <div class="contact-info">
+              <p class="contact-title">Email</p>
+              <a href="mailto:haimoncuglercontato@gmail.com" class="contact-link">haimoncuglercontato@gmail.com</a>
+            </div>
+          </li>
+
+          <li class="contact-item">
+            <div class="icon-box"><i class="ph ph-device-mobile"></i></div>
+            <div class="contact-info">
+              <p class="contact-title">Telefone</p>
+              <a href="tel:+5513982227454" class="contact-link">+55 (13) 98222-7454</a>
+            </div>
+          </li>
+
+          <li class="contact-item">
+            <div class="icon-box"><i class="ph ph-cake"></i></div>
+            <div class="contact-info">
+              <p class="contact-title">Aniversário</p>
+              <time datetime="2001-12-11">11 de dezembro de 2001</time>
+            </div>
+          </li>
+
+          <li class="contact-item">
+            <div class="icon-box"><i class="ph ph-map-pin"></i></div>
+            <div class="contact-info">
+              <p class="contact-title">Localização</p>
+              <address>Registro, SP</address>
+            </div>
+          </li>
+
+        </ul>
+
+        <div class="separator"></div>
+
+        <ul class="social-list">
+          <li class="social-item">
+            <a href="https://github.com/haimonvieira" class="social-link" target="_blank" rel="noopener" aria-label="GitHub">
+              <i class="ph ph-github-logo"></i>
+            </a>
+          </li>
+          <li class="social-item">
+            <a href="https://linkedin.com/in/haimonvieira" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <i class="ph ph-linkedin-logo"></i>
+            </a>
+          </li>
+          <li class="social-item">
+            <a href="https://instagram.com/haimonvieira" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
+              <i class="ph ph-instagram-logo"></i>
+            </a>
+          </li>
+        </ul>
+
+        <a href="./assets/curriculo-haimon-cugler-vieira.pdf" class="cv-btn" download>
+          <i class="ph ph-download-simple"></i>
+          <span>Baixar currículo</span>
+        </a>
+
+      </div>
+
+    </aside>
+
+
+    <!-- #MAIN-CONTENT -->
+    <div class="main-content">
+
+      <!-- #NAVBAR -->
+      <nav class="navbar">
+        <ul class="navbar-list">
+          <li class="navbar-item">
+            <button class="navbar-link active" data-nav-link="sobre">Sobre</button>
+          </li>
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link="curriculo">Currículo</button>
+          </li>
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link="portfolio">Portfólio</button>
+          </li>
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link="contato">Contato</button>
+          </li>
+        </ul>
+      </nav>
+
+
+      <!-- #SOBRE -->
+      <article class="about active" data-page="sobre">
+
+        <header>
+          <h2 class="h2 article-title">Sobre mim</h2>
+        </header>
+
+        <section class="about-text">
+          <p>
+            Olá! Sou Haimon, desenvolvedor back-end de Registro (SP) e estudante do 3º semestre de Desenvolvimento de
+            Software Multiplataforma na Fatec Registro. Trabalho com Node.js, Express, Python, Java e PHP, crio APIs
+            RESTful e uso bancos MySQL e MongoDB. Conheço CI/CD com GitHub Actions e uso agentes de IA para escrever,
+            revisar e depurar código.
+          </p>
+
+          <p>
+            Hoje atuo como Product Manager e desenvolvedor no Mash, o Projeto Integrador da equipe Conloq, e desenvolvo
+            o MonitorCNJ, uma plataforma de acompanhamento processual para advogados autônomos. Antes da programação,
+            montei planilhas de cálculos tributários em Excel. Busco estágio ou vaga júnior em desenvolvimento de
+            software.
+          </p>
+        </section>
+
+
+        <!-- o que faço -->
+        <section class="service">
+
+          <h3 class="h3 service-title">O que eu faço</h3>
+
+          <ul class="service-list">
+
+            <li class="service-item">
+              <div class="service-icon-box"><i class="ph-duotone ph-database"></i></div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Back-end</h4>
+                <p class="service-item-text">
+                  APIs RESTful com Node.js e Express, Java, Python ou PHP, com autenticação (JWT, bcrypt, Argon2) e
+                  bancos MySQL e MongoDB.
+                </p>
+              </div>
+            </li>
+
+            <li class="service-item">
+              <div class="service-icon-box"><i class="ph-duotone ph-browsers"></i></div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Front-end</h4>
+                <p class="service-item-text">
+                  Interfaces responsivas com HTML, CSS, JavaScript, EJS e Tailwind CSS, consumindo APIs.
+                </p>
+              </div>
+            </li>
+
+            <li class="service-item">
+              <div class="service-icon-box"><i class="ph-duotone ph-kanban"></i></div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Gestão de produto</h4>
+                <p class="service-item-text">
+                  Organização de issues, sprints, padrões de branch, commits e Pull Requests em equipe.
+                </p>
+              </div>
+            </li>
+
+            <li class="service-item">
+              <div class="service-icon-box"><i class="ph-duotone ph-robot"></i></div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">IA e automação</h4>
+                <p class="service-item-text">
+                  Agentes de IA para escrever, revisar e depurar código, e pipelines de CI/CD com GitHub Actions.
+                </p>
+              </div>
+            </li>
+
+          </ul>
+
+        </section>
+
+
+        <!-- projetos em andamento -->
+        <section class="testimonials">
+
+          <h3 class="h3 testimonials-title">Projetos em andamento</h3>
+
+          <ul class="testimonials-list has-scrollbar">
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+                <figure class="testimonials-avatar-box" data-testimonials-avatar>
+                  <i class="ph-duotone ph-beer-stein"></i>
+                </figure>
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>Mash · Conloq</h4>
+                <p class="testimonials-role" data-testimonials-role>Projeto Integrador III · FATEC Registro · 2026</p>
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    Plataforma de monitoramento da etapa de mosturação na fabricação de cerveja artesanal: receitas,
+                    rampas de temperatura, lotes e leituras do teste de iodo com histórico rastreável. Atuo como
+                    Product Manager e no front-end e back-end, numa equipe de quatro pessoas.
+                  </p>
+                  <p>
+                    Stack: API REST com Express 5, Sequelize, MySQL, JWT e Argon2id; front-end com EJS e Tailwind CSS;
+                    prova de conceito do teste de iodo com OpenCV.js.
+                  </p>
+                  <p>
+                    <a href="https://frontend-a6u4.onrender.com" target="_blank" rel="noopener">App (front-end)</a> ·
+                    <a href="https://conloq.github.io/landing-page-conloq/" target="_blank" rel="noopener">Landing page da Conloq</a> ·
+                    <a href="https://github.com/conloq" target="_blank" rel="noopener">github.com/conloq</a>
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+                <figure class="testimonials-avatar-box" data-testimonials-avatar>
+                  <i class="ph-duotone ph-scales"></i>
+                </figure>
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>MonitorCNJ</h4>
+                <p class="testimonials-role" data-testimonials-role>Produto próprio · em desenvolvimento</p>
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    Plataforma de acompanhamento processual com IA operacional para advogados autônomos: monitora
+                    processos e publicações do DJEN pela OAB, organiza intimações e envia alertas por e-mail e
+                    WhatsApp. A IA apoia a triagem, e a revisão humana continua no fluxo.
+                  </p>
+                  <p>
+                    Stack: PHP 8 com PDO, MVC por domínio, Tailwind CSS v4, ícones Phosphor, integrações com CNJ/PJe,
+                    Asaas e AbacatePay, testes com PHPUnit e Playwright.
+                  </p>
+                  <p>
+                    <a href="https://monitorcnj.com/" target="_blank" rel="noopener">monitorcnj.com</a>
+                  </p>
+                </div>
+              </div>
+            </li>
+
+            <li class="testimonials-item">
+              <div class="content-card" data-testimonials-item>
+                <figure class="testimonials-avatar-box" data-testimonials-avatar>
+                  <i class="ph-duotone ph-graduation-cap"></i>
+                </figure>
+                <h4 class="h4 testimonials-item-title" data-testimonials-title>DSM · FATEC</h4>
+                <p class="testimonials-role" data-testimonials-role>Materiais do curso · DSM Atlas</p>
+                <div class="testimonials-text" data-testimonials-text>
+                  <p>
+                    Repositório com exercícios, projetos e anotações do curso de Desenvolvimento de Software
+                    Multiplataforma, organizado por semestre e disciplina (DSM1 a DSM3): Node.js e Express, MongoDB,
+                    SQL, estruturas de dados, Python e engenharia de software.
+                  </p>
+                  <p>
+                    Inclui o DSM Atlas, aplicação Next.js no Cloudflare Workers que transforma os materiais em um
+                    catálogo navegável, com busca e um tutor de IA ancorado no conteúdo.
+                  </p>
+                  <p>
+                    <a href="https://github.com/haimonvieira/desenvolvimento-de-software-multiplataforma" target="_blank" rel="noopener">Repositório</a> ·
+                    <a href="https://haimonvieira.github.io/desenvolvimento-de-software-multiplataforma/" target="_blank" rel="noopener">Site</a>
+                  </p>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+
+        </section>
+
+
+        <!-- modal dos projetos em andamento -->
+        <div class="modal-container" data-modal-container>
+
+          <div class="overlay" data-overlay></div>
+
+          <section class="testimonials-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+            <button class="modal-close-btn" data-modal-close-btn aria-label="Fechar">
+              <i class="ph ph-x"></i>
+            </button>
+
+            <div class="modal-img-wrapper">
+              <figure class="modal-avatar-box" data-modal-img></figure>
+            </div>
+
+            <div class="modal-content">
+              <h4 class="h3 modal-title" id="modal-title" data-modal-title></h4>
+              <p class="modal-role" data-modal-role></p>
+              <div data-modal-text></div>
+            </div>
+
+          </section>
+
+        </div>
+
+      </article>
+
+
+      <!-- #CURRICULO -->
+      <article class="resume" data-page="curriculo">
+
+        <header>
+          <h2 class="h2 article-title">Currículo</h2>
+        </header>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box"><i class="ph ph-graduation-cap"></i></div>
+            <h3 class="h3">Formação</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Desenvolvimento de Software Multiplataforma · Fatec Registro</h4>
+              <span>Ago/2025 — Ago/2028 (previsão)</span>
+              <p class="timeline-text">
+                Tecnólogo em andamento, hoje no 3º semestre (DSM3): desenvolvimento web, banco de dados relacional e
+                não relacional, estruturas de dados, engenharia de software e Python.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Desenvolvedor Júnior · Oracle Next Education (ONE), Alura e Oracle</h4>
+              <span>Jan/2024 — Jul/2024</span>
+              <p class="timeline-text">
+                Formação em back-end com Java e Spring Boot: orientação a objetos, APIs REST, JPA, Spring Security,
+                JWT e Flyway. Concluída com os challenges LiterAlura, Conversor de Moeda e Fórum Hub.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Java com Machine Learning · SENAI</h4>
+              <span>2024 · 40h</span>
+              <p class="timeline-text">
+                Curso de aperfeiçoamento: árvore de decisão, entropia, KNN, Naive Bayes, Q-Learning, regressão e PCA,
+                implementados em Java.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Cursos complementares</h4>
+              <span>Excel 2016 · Word 2013</span>
+              <p class="timeline-text">
+                Excel 2016 (intermediário) e Word 2013 (básico).
+              </p>
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box"><i class="ph ph-briefcase"></i></div>
+            <h3 class="h3">Experiência</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Product Manager e desenvolvedor · Conloq (Projeto Integrador)</h4>
+              <span>2026 — Atual</span>
+              <p class="timeline-text">
+                Coordeno o Mash: issues, roteiro de execução, padrões de branch, commits e Pull Requests, automação de
+                notificações de sprint com GitHub Actions e Python, além de contribuir no front-end e no back-end.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Desenvolvedor · MonitorCNJ</h4>
+              <span>2026 — Atual</span>
+              <p class="timeline-text">
+                Desenvolvimento de ponta a ponta de uma aplicação PHP de monitoramento processual, com pagamentos via
+                PIX e cartão, rotinas agendadas e um módulo central de segurança (CSRF, sessão segura, headers HTTP).
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Projetos pessoais e de estudo</h4>
+              <span>2023 — Atual</span>
+              <p class="timeline-text">
+                Comecei com Java, Swing e JDBC. Desde então publiquei APIs com Spring Boot, aplicações de linha de
+                comando consumindo APIs externas e sites estáticos publicados na Vercel e no GitHub Pages.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Planilhas e cálculos tributários · Atividade familiar</h4>
+              <span>Jan/2020 — Dez/2022</span>
+              <p class="timeline-text">
+                Criei planilhas em Excel para recalcular imposto de renda e calcular a incidência de IAMSPE,
+                previdência e imposto de renda sobre ajuda de custo e auxílio-alimentação. Também montei uma planilha
+                de datas inicial e final de períodos e fiz cursos de Excel para melhorar as planilhas.
+              </p>
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="skill">
+
+          <h3 class="h3 skills-title">Tecnologias</h3>
+
+          <ul class="skills-list content-card">
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <i class="ph ph-hard-drives"></i>
+                <h5 class="h5">Back-end</h5>
+              </div>
+              <ul class="tag-list">
+                <li>Node.js</li><li>Express</li><li>Python</li><li>Java</li><li>Spring Boot</li><li>PHP</li>
+                <li>API RESTful</li><li>JWT</li><li>bcrypt</li><li>Argon2</li>
+              </ul>
+            </li>
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <i class="ph ph-layout"></i>
+                <h5 class="h5">Front-end</h5>
+              </div>
+              <ul class="tag-list">
+                <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>TypeScript</li><li>Tailwind CSS</li><li>EJS</li>
+              </ul>
+            </li>
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <i class="ph ph-database"></i>
+                <h5 class="h5">Banco de dados</h5>
+              </div>
+              <ul class="tag-list">
+                <li>MySQL</li><li>MongoDB</li><li>Mongoose</li><li>Sequelize</li><li>PostgreSQL</li><li>Flyway</li>
+              </ul>
+            </li>
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <i class="ph ph-wrench"></i>
+                <h5 class="h5">Ferramentas</h5>
+              </div>
+              <ul class="tag-list">
+                <li>Git</li><li>GitHub</li><li>CI/CD</li><li>GitHub Actions</li><li>Agentes de IA</li><li>Swagger</li>
+                <li>Postman</li><li>IntelliJ IDEA</li><li>VS Code</li><li>Figma</li>
+              </ul>
+            </li>
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <i class="ph ph-microsoft-excel-logo"></i>
+                <h5 class="h5">Outros</h5>
+              </div>
+              <ul class="tag-list">
+                <li>Excel 2016 (intermediário)</li><li>Word 2013 (básico)</li><li>Montagem de computadores</li>
+                <li>Instalação de programas</li>
+              </ul>
+            </li>
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <i class="ph ph-translate"></i>
+                <h5 class="h5">Idiomas</h5>
+              </div>
+              <ul class="tag-list">
+                <li>Português (nativo)</li><li>Inglês (intermediário)</li><li>Espanhol (básico)</li>
+              </ul>
+            </li>
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <i class="ph ph-users-three"></i>
+                <h5 class="h5">Soft skills</h5>
+              </div>
+              <ul class="tag-list">
+                <li>Resolução de problemas</li><li>Proatividade</li><li>Boa comunicação</li>
+                <li>Organização de tempo</li><li>Explicar o complexo de forma simples</li>
+              </ul>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+      <!-- #PORTFOLIO -->
+      <article class="portfolio" data-page="portfolio">
+
+        <header>
+          <h2 class="h2 article-title">Portfólio</h2>
+        </header>
+
+        <section class="projects">
+
+          <ul class="filter-list">
+            <li class="filter-item"><button class="active" data-filter-btn="todos">Todos</button></li>
+            <li class="filter-item"><button data-filter-btn="andamento">Em andamento</button></li>
+            <li class="filter-item"><button data-filter-btn="backend">Back-end</button></li>
+            <li class="filter-item"><button data-filter-btn="frontend">Front-end</button></li>
+            <li class="filter-item"><button data-filter-btn="estudos">Estudos</button></li>
+          </ul>
+
+          <div class="filter-select-box">
+            <button class="filter-select" data-select>
+              <div class="select-value" data-select-value>Selecionar categoria</div>
+              <div class="select-icon"><i class="ph ph-caret-down"></i></div>
+            </button>
+
+            <ul class="select-list">
+              <li class="select-item"><button data-select-item="todos">Todos</button></li>
+              <li class="select-item"><button data-select-item="andamento">Em andamento</button></li>
+              <li class="select-item"><button data-select-item="backend">Back-end</button></li>
+              <li class="select-item"><button data-select-item="frontend">Front-end</button></li>
+              <li class="select-item"><button data-select-item="estudos">Estudos</button></li>
+            </ul>
+          </div>
+
+          <ul class="project-list">
+
+            <!-- Em andamento -->
+            <li class="project-item active" data-filter-item data-category="andamento backend frontend">
+              <a href="https://frontend-a6u4.onrender.com" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-beer-stein"></i><span>conloq / mash</span></div>
+                </figure>
+                <h3 class="project-title">Mash · Projeto Integrador Conloq</h3>
+                <p class="project-category">Em andamento · Full-stack</p>
+              </a>
+              <p class="project-desc">Monitoramento da mosturação e do teste de iodo na cerveja artesanal. Sou PM e dev na equipe de 4 pessoas.</p>
+              <ul class="project-tags"><li>Express 5</li><li>MySQL</li><li>JWT</li><li>Tailwind</li><li>OpenCV.js</li></ul>
+              <div class="project-links">
+                <a href="https://frontend-a6u4.onrender.com" target="_blank" rel="noopener"><i class="ph ph-globe"></i>App</a>
+                <a href="https://conloq.github.io/landing-page-conloq/" target="_blank" rel="noopener"><i class="ph ph-users-three"></i>Equipe e produto</a>
+                <a href="https://github.com/conloq" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>GitHub</a>
+              </div>
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="andamento backend">
+              <a href="https://monitorcnj.com/" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-scales"></i><span>monitorcnj.com</span></div>
+                </figure>
+                <h3 class="project-title">MonitorCNJ</h3>
+                <p class="project-category">Em andamento · Back-end</p>
+              </a>
+              <p class="project-desc">Acompanhamento processual com IA para advogados autônomos, com alertas e pagamentos integrados.</p>
+              <ul class="project-tags"><li>PHP 8</li><li>Tailwind v4</li><li>Asaas</li><li>PJe/CNJ</li></ul>
+              <div class="project-links">
+                <a href="https://monitorcnj.com/" target="_blank" rel="noopener"><i class="ph ph-globe"></i>Site</a>
+                <span><i class="ph ph-lock-simple"></i>Repositório privado</span>
+              </div>
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="andamento estudos">
+              <a href="https://haimonvieira.github.io/desenvolvimento-de-software-multiplataforma/" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-graduation-cap"></i><span>dsm · fatec</span></div>
+                </figure>
+                <h3 class="project-title">Desenvolvimento de Software Multiplataforma</h3>
+                <p class="project-category">Em andamento · Estudos</p>
+              </a>
+              <p class="project-desc">Materiais, exercícios e projetos do curso, do DSM1 ao DSM3, com o catálogo DSM Atlas.</p>
+              <ul class="project-tags"><li>Node.js</li><li>MongoDB</li><li>Python</li><li>Next.js</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/desenvolvimento-de-software-multiplataforma" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+                <a href="https://haimonvieira.github.io/desenvolvimento-de-software-multiplataforma/" target="_blank" rel="noopener"><i class="ph ph-globe"></i>Site</a>
+              </div>
+            </li>
+
+            <!-- Back-end -->
+            <li class="project-item active" data-filter-item data-category="backend">
+              <a href="https://github.com/haimonvieira/challenge-forum-hub" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-chats-circle"></i><span>challenge-forum-hub</span></div>
+                </figure>
+                <h3 class="project-title">Challenge Fórum Hub</h3>
+                <p class="project-category">Back-end · ONE</p>
+              </a>
+              <p class="project-desc">API REST de fórum com CRUD de tópicos, cursos e usuários, autenticação por token e documentação Swagger.</p>
+              <ul class="project-tags"><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>PostgreSQL</li><li>Flyway</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/challenge-forum-hub" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+                <a href="https://vimeo.com/981529617" target="_blank" rel="noopener"><i class="ph ph-play-circle"></i>Demonstração</a>
+              </div>
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="backend">
+              <a href="https://github.com/haimonvieira/challenge-literalura" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-books"></i><span>challenge-literalura</span></div>
+                </figure>
+                <h3 class="project-title">Challenge LiterAlura</h3>
+                <p class="project-category">Back-end · ONE</p>
+              </a>
+              <p class="project-desc">Busca livros na API Gutendex e guarda os dados no banco para consultas pelo terminal.</p>
+              <ul class="project-tags"><li>Spring Boot</li><li>JPA</li><li>PostgreSQL</li><li>Jackson</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/challenge-literalura" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+              </div>
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="backend">
+              <a href="https://github.com/haimonvieira/conversor-de-moeda" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-currency-circle-dollar"></i><span>conversor-de-moeda</span></div>
+                </figure>
+                <h3 class="project-title">Conversor de Moeda</h3>
+                <p class="project-category">Back-end · ONE</p>
+              </a>
+              <p class="project-desc">Conversor de moedas em Java consumindo a ExchangeRate-API, desafio do curso de POO.</p>
+              <ul class="project-tags"><li>Java</li><li>Gson</li><li>API REST</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/conversor-de-moeda" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+              </div>
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="backend">
+              <a href="https://github.com/haimonvieira/vollmed-api" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-stethoscope"></i><span>vollmed-api</span></div>
+                </figure>
+                <h3 class="project-title">Voll.med API</h3>
+                <p class="project-category">Back-end · Alura</p>
+              </a>
+              <p class="project-desc">API de clínica médica com autenticação JWT, migrations, documentação e testes automatizados.</p>
+              <ul class="project-tags"><li>Spring Boot</li><li>Spring Security</li><li>Flyway</li><li>JUnit</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/vollmed-api" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+              </div>
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="backend">
+              <a href="https://github.com/haimonvieira/java-desafio-web" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-film-strip"></i><span>java-desafio-web</span></div>
+                </figure>
+                <h3 class="project-title">Java Desafio Web</h3>
+                <p class="project-category">Back-end · Alura</p>
+              </a>
+              <p class="project-desc">API em Spring com camadas de controller, service, DTO e repository, integrada a um front-end da Alura.</p>
+              <ul class="project-tags"><li>Spring Web</li><li>Spring Data JPA</li><li>PostgreSQL</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/java-desafio-web" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+              </div>
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="backend">
+              <a href="https://github.com/haimonvieira/screenmatch-spring-sem-web" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-television-simple"></i><span>screenmatch-spring-sem-web</span></div>
+                </figure>
+                <h3 class="project-title">Screenmatch Spring sem Web</h3>
+                <p class="project-category">Back-end · Alura</p>
+              </a>
+              <p class="project-desc">Aplicação de linha de comando com Spring Boot que consome uma API externa e converte os dados de séries com Jackson.</p>
+              <ul class="project-tags"><li>Java</li><li>Spring Boot</li><li>Jackson</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/screenmatch-spring-sem-web" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+              </div>
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="backend">
+              <a href="https://github.com/haimonvieira/bitwarden-import" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-shield-check"></i><span>bitwarden-import</span></div>
+                </figure>
+                <h3 class="project-title">Bitwarden Import</h3>
+                <p class="project-category">Back-end · Projeto pessoal</p>
+              </a>
+              <p class="project-desc">Converte a exportação do Bitwarden para o formato do Bitwarden Authenticator, com seleção de arquivo e interface simples.</p>
+              <ul class="project-tags"><li>Java</li><li>Spring Boot</li><li>Jackson</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/bitwarden-import" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+              </div>
+            </li>
+
+            <!-- Estudos -->
+            <li class="project-item active" data-filter-item data-category="estudos backend">
+              <a href="https://github.com/haimonvieira/machine-learning-senai" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-brain"></i><span>machine-learning-senai</span></div>
+                </figure>
+                <h3 class="project-title">Java com Machine Learning</h3>
+                <p class="project-category">Estudos · Aperfeiçoamento SENAI (40h)</p>
+              </a>
+              <p class="project-desc">Algoritmos de árvore de decisão, KNN, Naive Bayes, Q-Learning, regressão e PCA implementados em Java.</p>
+              <ul class="project-tags"><li>Java</li><li>commons-math3</li><li>JFreeChart</li><li>OpenCSV</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/machine-learning-senai" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+              </div>
+            </li>
+
+            <!-- Front-end -->
+            <li class="project-item active" data-filter-item data-category="frontend">
+              <a href="https://haimonvieira.github.io/alurabooks/" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-book-open-text"></i><span>alurabooks</span></div>
+                </figure>
+                <h3 class="project-title">AluraBooks</h3>
+                <p class="project-category">Front-end · Alura</p>
+              </a>
+              <p class="project-desc">Loja de livros responsiva, projeto do curso de desenvolvimento front-end da Alura.</p>
+              <ul class="project-tags"><li>HTML5</li><li>CSS3</li><li>Responsivo</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/alurabooks" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+                <a href="https://haimonvieira.github.io/alurabooks/" target="_blank" rel="noopener"><i class="ph ph-globe"></i>Site</a>
+              </div>
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="frontend">
+              <a href="https://como-fazer-seu-site.vercel.app" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-code"></i><span>como-fazer-seu-site</span></div>
+                </figure>
+                <h3 class="project-title">Como fazer seu site</h3>
+                <p class="project-category">Front-end</p>
+              </a>
+              <p class="project-desc">Página que ensina a montar um site usando apenas HTML e CSS.</p>
+              <ul class="project-tags"><li>HTML5</li><li>CSS3</li><li>Vercel</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/como-fazer-seu-site" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+                <a href="https://como-fazer-seu-site.vercel.app" target="_blank" rel="noopener"><i class="ph ph-globe"></i>Site</a>
+              </div>
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="frontend">
+              <a href="https://aliexpress-taupe.vercel.app" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-shopping-cart"></i><span>aliexpress</span></div>
+                </figure>
+                <h3 class="project-title">AliExpress</h3>
+                <p class="project-category">Front-end · Estudo de layout</p>
+              </a>
+              <p class="project-desc">Estudo de layout de e-commerce inspirado na página do AliExpress.</p>
+              <ul class="project-tags"><li>HTML5</li><li>CSS3</li><li>Vercel</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/aliexpress" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+                <a href="https://aliexpress-taupe.vercel.app" target="_blank" rel="noopener"><i class="ph ph-globe"></i>Site</a>
+              </div>
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="frontend">
+              <a href="https://decodificador-de-texto-three-zeta.vercel.app" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-lock-key"></i><span>decodificador-de-texto</span></div>
+                </figure>
+                <h3 class="project-title">Decodificador de Texto</h3>
+                <p class="project-category">Front-end · Challenge ONE</p>
+              </a>
+              <p class="project-desc">Criptografa e descriptografa textos no navegador, desafio do programa ONE.</p>
+              <ul class="project-tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/decodificador-de-texto" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+                <a href="https://decodificador-de-texto-three-zeta.vercel.app" target="_blank" rel="noopener"><i class="ph ph-globe"></i>Site</a>
+              </div>
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="frontend">
+              <a href="https://jogo-do-numero-secreto-pi-eight.vercel.app" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-dice-five"></i><span>jogo-numero-secreto</span></div>
+                </figure>
+                <h3 class="project-title">Jogo do Número Secreto</h3>
+                <p class="project-category">Front-end · Alura</p>
+              </a>
+              <p class="project-desc">Jogo de adivinhar um número aleatório, praticando lógica e manipulação do DOM com JavaScript.</p>
+              <ul class="project-tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/jogo-numero-secreto" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+                <a href="https://jogo-do-numero-secreto-pi-eight.vercel.app" target="_blank" rel="noopener"><i class="ph ph-globe"></i>Site</a>
+              </div>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+      <!-- #CONTATO -->
+      <article class="contact" data-page="contato">
+
+        <header>
+          <h2 class="h2 article-title">Contato</h2>
+        </header>
+
+        <section class="mapbox" data-mapbox>
+          <figure>
+            <iframe src="https://www.google.com/maps?q=Registro,+SP,+Brasil&output=embed" width="400" height="300"
+              loading="lazy" title="Mapa de Registro, SP"></iframe>
+          </figure>
+        </section>
+
+        <section class="contact-form">
+
+          <h3 class="h3 form-title">Envie uma mensagem</h3>
+
+          <form action="#" class="form" data-form>
+
+            <div class="input-wrapper">
+              <input type="text" name="fullname" class="form-input" placeholder="Nome completo" required data-form-input>
+              <input type="email" name="email" class="form-input" placeholder="Seu e-mail" required data-form-input>
+            </div>
+
+            <textarea name="message" class="form-input" placeholder="Sua mensagem" required data-form-input></textarea>
+
+            <button class="form-btn" type="submit" disabled data-form-btn>
+              <i class="ph ph-paper-plane-tilt"></i>
+              <span>Enviar mensagem</span>
+            </button>
+
+          </form>
+
+        </section>
+
+      </article>
+
+    </div>
+
   </main>
-  <footer>
-    <p class="rodape">
-      &copy; Desenvolvido por Haimon Cugler Vieira. Todos os direitos
-      reservados.
-    </p>
-  </footer>
+
+  <script src="./script.js"></script>
+
 </body>
 
 </html>
