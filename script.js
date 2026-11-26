@@ -102,7 +102,7 @@ const formInputs = document.querySelectorAll("[data-form-input]");
 const formBtn = document.querySelector("[data-form-btn]");
 const formBtnText = formBtn.querySelector("span");
 const formStatus = document.querySelector("[data-form-status]");
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/haimoncuglercontato@gmail.com";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/ee20312c2db8aee8ded00c578fab188e";
 
 const setStatus = function (text, type) {
   formStatus.textContent = text;
