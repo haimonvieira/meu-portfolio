@@ -2068,7 +2068,11 @@ textarea.form-input::-webkit-resizer { display: none; }
 }
 
 .cv-btn:hover,
-.cv-btn:focus-visible { background: var(--bg-gradient-yellow-1); color: var(--smoky-black); }
+.cv-btn:focus-visible {
+  background: var(--bg-gradient-yellow-2);
+  border-color: var(--orange-yellow-crayola);
+  color: var(--white-2);
+}
 
 /* formulário: honeypot e status */
 .form-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
