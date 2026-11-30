@@ -104,6 +104,8 @@
           <h1 class="name" title="Haimon Cugler Vieira">Haimon Cugler Vieira</h1>
 
           <p class="title">Desenvolvedor Full Stack</p>
+
+          <p class="status-badge"><span class="status-dot" aria-hidden="true"></span>Aberto a estágio ou vaga júnior</p>
         </div>
 
         <button class="info_more-btn" data-sidebar-btn>
@@ -229,6 +231,29 @@
           </p>
         </section>
 
+        <!-- destaques -->
+        <section class="highlights" aria-labelledby="destaques-title">
+          <h3 class="h3" id="destaques-title">Destaques</h3>
+          <ul class="highlights-list">
+            <li class="highlight-item">
+              <p class="highlight-value">Jul/2025</p>
+              <p class="highlight-label">MonitorCNJ em desenvolvimento contínuo, no ar em monitorcnj.com</p>
+            </li>
+            <li class="highlight-item">
+              <p class="highlight-value">PM</p>
+              <p class="highlight-label">Product Manager do Mash, equipe de 4 pessoas na Fatec</p>
+            </li>
+            <li class="highlight-item">
+              <p class="highlight-value">41 + 10</p>
+              <p class="highlight-label">skills e servidores MCP documentados no agent-toolbox</p>
+            </li>
+            <li class="highlight-item">
+              <p class="highlight-value">33</p>
+              <p class="highlight-label">repositórios públicos no GitHub</p>
+            </li>
+          </ul>
+        </section>
+
 
         <!-- o que faço -->
         <section class="service">
@@ -299,12 +324,15 @@
                 <p class="testimonials-role" data-testimonials-role>Projeto Integrador III · FATEC Registro · 2026</p>
                 <div class="testimonials-text" data-testimonials-text>
                   <p>
-                    Plataforma de monitoramento da etapa de mosturação na fabricação de cerveja artesanal: receitas,
-                    rampas de temperatura, lotes e leituras do teste de iodo com histórico rastreável. Atuo como
-                    Product Manager e no front-end e back-end, numa equipe de quatro pessoas.
+                    <strong>Problema:</strong> na cerveja artesanal, a etapa de mosturação (receitas, rampas de
+                    temperatura, lotes e teste de iodo) costuma ser acompanhada sem histórico rastreável.
                   </p>
                   <p>
-                    Stack: API REST com Express 5, Sequelize, MySQL, JWT e Argon2id; front-end com EJS e Tailwind CSS;
+                    <strong>Solução:</strong> plataforma que registra receitas, rampas, lotes e leituras do teste de iodo
+                    com histórico. Atuo como Product Manager e no front-end e back-end, numa equipe de quatro pessoas.
+                  </p>
+                  <p>
+                    <strong>Stack:</strong> API REST com Express 5, Sequelize, MySQL, JWT e Argon2id; front-end com EJS e Tailwind CSS;
                     prova de conceito do teste de iodo com OpenCV.js.
                   </p>
                   <p>
@@ -325,12 +353,16 @@
                 <p class="testimonials-role" data-testimonials-role>Produto próprio · em desenvolvimento</p>
                 <div class="testimonials-text" data-testimonials-text>
                   <p>
-                    Plataforma de acompanhamento processual com IA operacional para advogados autônomos: monitora
-                    processos e publicações do DJEN pela OAB, organiza intimações e envia alertas por e-mail e
-                    WhatsApp. A IA apoia a triagem, e a revisão humana continua no fluxo.
+                    <strong>Problema:</strong> advogados autônomos precisam acompanhar processos, publicações e
+                    intimações em vários sistemas, sem equipe para fazer isso.
                   </p>
                   <p>
-                    Stack: PHP 8 com PDO, MVC por domínio, Tailwind CSS v4, ícones Phosphor, integrações com CNJ/PJe,
+                    <strong>Solução:</strong> plataforma que monitora processos e publicações do DJEN pela OAB, organiza
+                    intimações e envia alertas por e-mail e WhatsApp. A IA apoia a triagem, e a revisão humana continua
+                    no fluxo.
+                  </p>
+                  <p>
+                    <strong>Stack:</strong> PHP 8 com PDO, MVC por domínio, Tailwind CSS v4, ícones Phosphor, integrações com CNJ/PJe,
                     Asaas e AbacatePay, testes com PHPUnit e Playwright.
                   </p>
                   <p>
@@ -615,6 +647,7 @@
             <li class="filter-item"><button data-filter-btn="andamento">Em andamento</button></li>
             <li class="filter-item"><button data-filter-btn="backend">Back-end</button></li>
             <li class="filter-item"><button data-filter-btn="frontend">Front-end</button></li>
+            <li class="filter-item"><button data-filter-btn="ia">IA</button></li>
             <li class="filter-item"><button data-filter-btn="estudos">Estudos</button></li>
           </ul>
 
@@ -629,6 +662,7 @@
               <li class="select-item"><button data-select-item="andamento">Em andamento</button></li>
               <li class="select-item"><button data-select-item="backend">Back-end</button></li>
               <li class="select-item"><button data-select-item="frontend">Front-end</button></li>
+              <li class="select-item"><button data-select-item="ia">IA</button></li>
               <li class="select-item"><button data-select-item="estudos">Estudos</button></li>
             </ul>
           </div>
@@ -654,7 +688,7 @@
               </div>
             </li>
 
-            <li class="project-item active" data-filter-item data-category="andamento backend">
+            <li class="project-item active" data-filter-item data-category="andamento backend ia">
               <a href="https://monitorcnj.com/" target="_blank" rel="noopener">
                 <figure class="project-img">
                   <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
@@ -671,7 +705,7 @@
               </div>
             </li>
 
-            <li class="project-item active" data-filter-item data-category="andamento estudos">
+            <li class="project-item active" data-filter-item data-category="andamento estudos ia">
               <a href="https://haimonvieira.github.io/desenvolvimento-de-software-multiplataforma/" target="_blank" rel="noopener">
                 <figure class="project-img">
                   <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
@@ -783,6 +817,22 @@
               <ul class="project-tags"><li>Java</li><li>Spring Boot</li><li>Jackson</li></ul>
               <div class="project-links">
                 <a href="https://github.com/haimonvieira/screenmatch-spring-sem-web" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
+              </div>
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="ia">
+              <a href="https://github.com/haimonvieira/agent-toolbox" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><i class="ph ph-arrow-square-out"></i></div>
+                  <div class="project-cover"><i class="ph-duotone ph-toolbox"></i><span>agent-toolbox</span></div>
+                </figure>
+                <h3 class="project-title">Agent Toolbox</h3>
+                <p class="project-category">IA · Projeto pessoal</p>
+              </a>
+              <p class="project-desc">Setup de agente de IA documentado: 41 skills, 10 servidores MCP e 11 skills recomendadas, com origem, licença e instalação reprodutível.</p>
+              <ul class="project-tags"><li>Python</li><li>MCP</li><li>Agent Skills</li><li>Shell</li></ul>
+              <div class="project-links">
+                <a href="https://github.com/haimonvieira/agent-toolbox" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>Repositório</a>
               </div>
             </li>
 
