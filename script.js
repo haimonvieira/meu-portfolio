@@ -169,3 +169,4 @@ navigationLinks.forEach(function (link) {
     window.scrollTo(0, 0);
   });
 });
+document.querySelectorAll("[data-year]").forEach(el => { el.textContent = new Date().getFullYear(); });

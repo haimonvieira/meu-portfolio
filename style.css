@@ -2088,3 +2088,35 @@ textarea.form-input::-webkit-resizer { display: none; }
 .form-status:empty { display: none; }
 .form-status[data-type="success"] { color: hsl(140, 55%, 60%); }
 .form-status[data-type="error"] { color: hsl(0, 70%, 68%); }
+
+/* skip link + rodapé */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--orange-yellow-crayola);
+  color: var(--smoky-black);
+  font-weight: 500;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 16px; }
+.main-content:focus { outline: none; }
+
+.site-footer {
+  margin-top: 24px;
+  padding: 20px 0 8px;
+  border-top: 1px solid var(--jet);
+  color: var(--light-gray-70);
+  font-size: var(--fs-7);
+  text-align: center;
+  display: grid;
+  gap: 6px;
+}
+.site-footer a { color: var(--light-gray); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer a:hover,
+.site-footer a:focus-visible { color: var(--orange-yellow-crayola); }
+.site-footer span,
+.site-footer a { display: inline; }

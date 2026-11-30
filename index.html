@@ -4,11 +4,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Haimon Cugler Vieira | Portfólio</title>
+  <title>Haimon Cugler Vieira · Desenvolvedor Full Stack</title>
   <meta name="description"
-    content="Portfólio de Haimon Cugler Vieira, desenvolvedor back-end (Node.js, Python, Java, PHP) e estudante de Desenvolvimento de Software Multiplataforma na FATEC Registro.">
+    content="Portfólio de Haimon Cugler Vieira, desenvolvedor full stack de Registro (SP). Node.js, Express, PHP, Java, Python, MySQL e Tailwind CSS. Projetos: MonitorCNJ e Mash (Conloq). Estudante de DSM na Fatec Registro.">
+  <meta name="author" content="Haimon Cugler Vieira">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#1e1e1f">
+  <link rel="canonical" href="https://haimonvieira.vercel.app/">
 
+  <!-- Open Graph / redes sociais -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Haimon Cugler Vieira">
+  <meta property="og:url" content="https://haimonvieira.vercel.app/">
+  <meta property="og:title" content="Haimon Cugler Vieira · Desenvolvedor Full Stack">
+  <meta property="og:description"
+    content="Desenvolvedor full stack: APIs em Node.js e PHP, interfaces com Tailwind CSS e agentes de IA no fluxo de trabalho. Veja projetos, currículo e contato.">
+  <meta property="og:image" content="https://haimonvieira.vercel.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Haimon Cugler Vieira, desenvolvedor full stack">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="profile:first_name" content="Haimon">
+  <meta property="profile:last_name" content="Cugler Vieira">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Haimon Cugler Vieira · Desenvolvedor Full Stack">
+  <meta name="twitter:description"
+    content="APIs em Node.js e PHP, interfaces com Tailwind CSS e agentes de IA no fluxo de trabalho.">
+  <meta name="twitter:image" content="https://haimonvieira.vercel.app/assets/og-image.png">
+
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="https://github.com/haimonvieira.png" type="image/png">
+  <link rel="apple-touch-icon" href="https://github.com/haimonvieira.png">
+
+  <!-- Dados estruturados (Google / buscadores de IA) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://haimonvieira.vercel.app/#person",
+        "name": "Haimon Cugler Vieira",
+        "url": "https://haimonvieira.vercel.app/",
+        "image": "https://github.com/haimonvieira.png",
+        "jobTitle": "Desenvolvedor Full Stack",
+        "description": "Desenvolvedor full stack de Registro (SP), estudante de Desenvolvimento de Software Multiplataforma na Fatec Registro.",
+        "address": { "@type": "PostalAddress", "addressLocality": "Registro", "addressRegion": "SP", "addressCountry": "BR" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Fatec Registro" },
+          { "@type": "EducationalOrganization", "name": "Oracle Next Education (Alura + Oracle)" },
+          { "@type": "EducationalOrganization", "name": "SENAI" }
+        ],
+        "knowsAbout": ["Node.js", "Express", "PHP", "Java", "Spring Boot", "Python", "MySQL", "MongoDB", "Tailwind CSS", "JavaScript", "TypeScript", "GitHub Actions", "Agentes de IA", "Model Context Protocol"],
+        "knowsLanguage": ["pt-BR", "en", "es"],
+        "sameAs": [
+          "https://github.com/haimonvieira",
+          "https://www.linkedin.com/in/haimonvieira",
+          "https://www.instagram.com/haimonvieira"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://haimonvieira.vercel.app/#website",
+        "url": "https://haimonvieira.vercel.app/",
+        "name": "Haimon Cugler Vieira · Portfólio",
+        "inLanguage": "pt-BR",
+        "author": { "@id": "https://haimonvieira.vercel.app/#person" }
+      }
+    ]
+  }
+  </script>
 
   <link rel="stylesheet" href="./style.css">
 
@@ -21,6 +86,8 @@
 </head>
 
 <body>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <main>
 
@@ -36,7 +103,7 @@
         <div class="info-content">
           <h1 class="name" title="Haimon Cugler Vieira">Haimon Cugler Vieira</h1>
 
-          <p class="title">Desenvolvedor Back-end</p>
+          <p class="title">Desenvolvedor Full Stack</p>
         </div>
 
         <button class="info_more-btn" data-sidebar-btn>
@@ -117,10 +184,10 @@
 
 
     <!-- #MAIN-CONTENT -->
-    <div class="main-content">
+    <div class="main-content" id="conteudo" tabindex="-1">
 
       <!-- #NAVBAR -->
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Seções do portfólio">
         <ul class="navbar-list">
           <li class="navbar-item">
             <button class="navbar-link active" data-nav-link="sobre">Sobre</button>
@@ -147,9 +214,10 @@
 
         <section class="about-text">
           <p>
-            Olá! Sou Haimon, desenvolvedor back-end de Registro (SP) e estudante do 3º semestre de Desenvolvimento de
-            Software Multiplataforma na Fatec Registro. Trabalho com Node.js, Express, Python, Java e PHP, crio APIs
-            RESTful e uso bancos MySQL e MongoDB. Conheço CI/CD com GitHub Actions e uso agentes de IA para escrever,
+            Olá! Sou Haimon, desenvolvedor full stack de Registro (SP) e estudante do 3º semestre de Desenvolvimento de
+            Software Multiplataforma na Fatec Registro. No back-end trabalho com Node.js, Express, PHP, Java e Python,
+            crio APIs RESTful e uso bancos MySQL e MongoDB. No front-end monto interfaces com HTML, JavaScript, EJS e
+            Tailwind CSS. Conheço CI/CD com GitHub Actions e uso agentes de IA para escrever,
             revisar e depurar código.
           </p>
 
@@ -478,8 +546,19 @@
                 <h5 class="h5">Ferramentas</h5>
               </div>
               <ul class="tag-list">
-                <li>Git</li><li>GitHub</li><li>CI/CD</li><li>GitHub Actions</li><li>Agentes de IA</li><li>Swagger</li>
+                <li>Git</li><li>GitHub</li><li>CI/CD</li><li>GitHub Actions</li><li>Swagger</li>
                 <li>Postman</li><li>IntelliJ IDEA</li><li>VS Code</li><li>Figma</li>
+              </ul>
+            </li>
+
+            <li class="skills-item">
+              <div class="title-wrapper">
+                <i class="ph ph-sparkle"></i>
+                <h5 class="h5">IA no dia a dia</h5>
+              </div>
+              <ul class="tag-list">
+                <li>Claude Code</li><li>OpenCode</li><li>MCP (Model Context Protocol)</li><li>Agent Skills</li>
+                <li>Revisão de código com IA</li><li>Automação com GitHub Actions</li>
               </ul>
             </li>
 
@@ -874,6 +953,15 @@
         </section>
 
       </article>
+
+      <footer class="site-footer">
+        <p>&copy; <span data-year>2026</span> Haimon Cugler Vieira · Desenvolvedor Full Stack · Registro, SP</p>
+        <p>
+          <a href="https://github.com/haimonvieira/meu-portfolio" target="_blank" rel="noopener">Código do site no GitHub</a>
+          ·
+          <a href="./assets/curriculo-haimon-cugler-vieira.pdf" download>Currículo em PDF</a>
+        </p>
+      </footer>
 
     </div>
 
