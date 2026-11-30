@@ -21,86 +21,77 @@
    * colors
    */
 
-  /* gradient */
+  /* superfícies planas: o tema antigo usava gradientes em tudo (cara de template).
+     Os nomes das variáveis foram mantidos para não reescrever 50 seletores. */
 
-  --bg-gradient-onyx: linear-gradient(
-    to bottom right, 
-    hsl(240, 1%, 25%) 3%, 
-    hsl(0, 0%, 19%) 97%
-  );
-  --bg-gradient-jet: linear-gradient(
-    to bottom right, 
-    hsla(240, 1%, 18%, 0.251) 0%, 
-    hsla(240, 2%, 11%, 0) 100%
-  ), hsl(240, 2%, 13%);
-  --bg-gradient-yellow-1: linear-gradient(
-    to bottom right, 
-    hsl(45, 100%, 71%) 0%, 
-    hsla(36, 100%, 69%, 0) 50%
-  );
-  --bg-gradient-yellow-2: linear-gradient(
-    135deg, 
-    hsla(45, 100%, 71%, 0.251) 0%, 
-    hsla(35, 100%, 68%, 0) 59.86%
-  ), hsl(240, 2%, 13%);
-  --border-gradient-onyx: linear-gradient(
-    to bottom right, 
-    hsl(0, 0%, 25%) 0%, 
-    hsla(0, 0%, 25%, 0) 50%
-  );
-  --text-gradient-yellow: linear-gradient(
-    to right, 
-    hsl(45, 100%, 72%), 
-    hsl(35, 100%, 68%)
-  );
+  --bg-gradient-onyx: var(--surface-2);
+  --bg-gradient-jet: var(--surface-1);
+  --bg-gradient-yellow-1: var(--accent);
+  --bg-gradient-yellow-2: var(--accent-tint);
+  --border-gradient-onyx: var(--line);
+  --text-gradient-yellow: var(--accent);
 
-  /* solid */
+  /* paleta base (OKLCH) */
 
-  --jet: hsl(0, 0%, 22%);
-  --onyx: hsl(240, 1%, 17%);
-  --eerie-black-1: hsl(240, 2%, 13%);
-  --eerie-black-2: hsl(240, 2%, 12%);
-  --smoky-black: hsl(0, 0%, 7%);
-  --white-1: hsl(0, 0%, 100%);
-  --white-2: hsl(0, 0%, 98%);
-  --orange-yellow-crayola: hsl(45, 100%, 72%);
-  --vegas-gold: hsl(45, 54%, 58%);
-  --light-gray: hsl(0, 0%, 84%);
-  --light-gray-70: hsla(0, 0%, 84%, 0.7);
-  --bittersweet-shimmer: hsl(0, 43%, 51%);
+  --surface-0: oklch(0.16 0.005 260);   /* fundo da página */
+  --surface-1: oklch(0.205 0.006 260);  /* cartões, sidebar */
+  --surface-2: oklch(0.245 0.007 260);  /* elementos internos */
+  --line: oklch(0.30 0.008 260);        /* bordas */
+  --text-1: oklch(0.96 0.003 260);      /* títulos */
+  --text-2: oklch(0.80 0.006 260);      /* corpo */
+  --text-3: oklch(0.68 0.008 260);      /* apoio, metadados */
+  --accent: oklch(0.86 0.13 90);        /* âmbar da marca (#ffdb70 aprox.) */
+  --accent-tint: oklch(0.86 0.13 90 / 0.12);
+  --accent-ink: oklch(0.20 0.02 90);    /* texto sobre o âmbar */
+
+  /* aliases do tema original */
+
+  --jet: var(--line);
+  --onyx: var(--surface-2);
+  --eerie-black-1: var(--surface-1);
+  --eerie-black-2: var(--surface-1);
+  --smoky-black: var(--surface-0);
+  --white-1: var(--text-1);
+  --white-2: var(--text-1);
+  --orange-yellow-crayola: var(--accent);
+  --vegas-gold: var(--accent);
+  --light-gray: var(--text-2);
+  --light-gray-70: var(--text-3);
+  --bittersweet-shimmer: oklch(0.64 0.17 25);
 
   /**
    * typography
    */
 
-  /* font-family */
-  --ff-poppins: 'Poppins', sans-serif;
+  /* Geist (texto) + Geist Mono (datas, tags, metadados) */
+  --ff-poppins: 'Geist', system-ui, sans-serif;
+  --ff-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* font-size */
-  --fs-1: 24px;
-  --fs-2: 18px;
+  --fs-1: 26px;
+  --fs-2: 19px;
   --fs-3: 17px;
   --fs-4: 16px;
   --fs-5: 15px;
-  --fs-6: 14px;
-  --fs-7: 13px;
-  --fs-8: 11px;
+  --fs-6: 15px;
+  --fs-7: 14px;
+  --fs-8: 12px;
 
   /* font-weight */
-  --fw-300: 300;
+  --fw-300: 400;
   --fw-400: 400;
   --fw-500: 500;
   --fw-600: 600;
 
   /**
-   * shadow
+   * shadow: uma só profundidade discreta
    */
-  
-  --shadow-1: -4px 8px 24px hsla(0, 0%, 0%, 0.25);
-  --shadow-2: 0 16px 30px hsla(0, 0%, 0%, 0.25);
-  --shadow-3: 0 16px 40px hsla(0, 0%, 0%, 0.25);
-  --shadow-4: 0 25px 50px hsla(0, 0%, 0%, 0.15);
-  --shadow-5: 0 24px 80px hsla(0, 0%, 0%, 0.25);
+
+  --shadow-1: none;
+  --shadow-2: none;
+  --shadow-3: 0 12px 32px oklch(0 0 0 / 0.35);
+  --shadow-4: none;
+  --shadow-5: 0 12px 32px oklch(0 0 0 / 0.35);
 
   /**
    * transition
@@ -2169,3 +2160,85 @@ textarea.form-input::-webkit-resizer { display: none; }
   .highlights-list { grid-template-columns: repeat(4, 1fr); }
 }
 .testimonials-text strong, .testimonials-modal strong { color: var(--white-2); font-weight: var(--fw-500); }
+
+/*-----------------------------------*\
+  #REDESIGN 2026-11 — menos template, mais leitura
+\*-----------------------------------*/
+
+html { font-family: var(--ff-poppins); -webkit-font-smoothing: antialiased; }
+body { background: var(--surface-0); color: var(--text-2); line-height: 1.6; }
+
+/* cantos menores e superfícies sem sombra pesada */
+.sidebar, article { border-radius: 14px; border-color: var(--line); }
+.content-card, .project-img, .highlight-item, .service-item,
+.timeline-list, .form-btn, .cv-btn { border-radius: 10px; }
+.icon-box { border-radius: 8px; }
+
+/* títulos: caixa normal (PT não usa Title Case), hierarquia por peso */
+.h2, .h3, .h4, .h5 { text-transform: none; letter-spacing: -0.01em; text-wrap: balance; }
+.h2 { font-weight: var(--fw-600); }
+.article-title { padding-bottom: 12px; margin-bottom: 4px; }
+.article-title::after { width: 24px; height: 2px; border-radius: 0; }
+p { text-wrap: pretty; }
+
+/* metadados em mono: datas, categorias, tags, rótulos de contato */
+.timeline-item > span,
+.project-category,
+.contact-title,
+.tag-list li,
+.project-tags li,
+.highlight-label,
+.project-cover span,
+.status-badge {
+  font-family: var(--ff-mono);
+  letter-spacing: 0;
+}
+.timeline-item > span { color: var(--accent); font-size: var(--fs-8); }
+.contact-title { text-transform: uppercase; font-size: var(--fs-8); color: var(--text-3); }
+
+.tag-list li,
+.project-tags li {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text-2);
+}
+
+/* números dos destaques com mais peso visual */
+.highlight-item { background: var(--surface-2); }
+.highlight-value { font-size: 22px; font-weight: var(--fw-600); letter-spacing: -0.02em; }
+
+/* capas dos projetos sem brilho radial */
+.project-cover { background: var(--surface-2); }
+.project-cover i { font-size: 56px; }
+
+/* navegação: estado ativo legível sem depender só da cor */
+.navbar-link.active { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+/* botões: preenchimento sólido no hover, texto escuro sobre o âmbar */
+.cv-btn { background: var(--surface-2); box-shadow: none; }
+@media (hover: hover) and (pointer: fine) {
+  .cv-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .project-item > a:hover .project-cover { transform: none; border-color: var(--accent); }
+}
+.cv-btn:focus-visible { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* foco visível em tudo que é clicável */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+/* rótulos longos ficam melhores na fonte de texto */
+.highlight-label, .status-badge { font-family: var(--ff-poppins); }
+.highlight-label { color: var(--text-3); }
+/* selo de disponibilidade cabe na sidebar recolhida do celular */
+.status-badge { align-items: flex-start; font-size: var(--fs-8); line-height: 1.4; }
+.status-dot { flex-shrink: 0; margin-top: 4px; }
+@media (max-width: 579px) {
+  .sidebar:not(.active) { max-height: 150px; }
+}
