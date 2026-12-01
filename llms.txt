@@ -13,6 +13,12 @@
 - [MonitorCNJ](https://monitorcnj.com/): plataforma de acompanhamento processual para advogados autônomos (PHP 8, Tailwind CSS, pagamentos PIX e cartão, alertas).
 - [Mash · Conloq](https://conloq.github.io/landing-page-conloq/): Projeto Integrador da Fatec; Haimon atua como Product Manager e desenvolvedor (Express, Sequelize, MySQL, EJS, Tailwind).
 - [Agent Toolbox](https://github.com/haimonvieira/agent-toolbox): setup de agente de IA documentado, com 41 skills e 10 servidores MCP.
+- [Fórum Hub](https://github.com/haimonvieira/challenge-forum-hub): API REST de fórum com Spring Boot, Spring Security, JWT, PostgreSQL e Flyway (programa ONE).
+- [LiterAlura](https://github.com/haimonvieira/challenge-literalura): busca livros na API Gutendex e guarda no PostgreSQL (Spring Boot, JPA).
+- [Voll.med API](https://github.com/haimonvieira/vollmed-api): API de clínica com login JWT, migrations e testes (Spring Boot, Flyway, JUnit).
+- [Java com Machine Learning](https://github.com/haimonvieira/machine-learning-senai): algoritmos de ML implementados em Java (curso SENAI, 40h).
+- [DSM · Fatec](https://haimonvieira.github.io/desenvolvimento-de-software-multiplataforma/): materiais e projetos do curso de Desenvolvimento de Software Multiplataforma.
+- Front-end: [AluraBooks](https://haimonvieira.github.io/alurabooks/), [Como fazer seu site](https://como-fazer-seu-site.vercel.app), [Decodificador de Texto](https://decodificador-de-texto-three-zeta.vercel.app), [Número Secreto](https://jogo-do-numero-secreto-pi-eight.vercel.app).
 - [Repositórios no GitHub](https://github.com/haimonvieira)
 
 ## Links
