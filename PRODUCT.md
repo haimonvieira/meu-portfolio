@@ -14,6 +14,7 @@ Desenvolvedor full stack e estudante de Desenvolvimento de Software Multiplatafo
 - /projetos/: catálogo completo com filtros persistidos na URL.
 - /projetos/monitorcnj/, /projetos/conloq/, /projetos/agent-toolbox/: estudos de caso.
 - /laboratorio/: experimentos técnicos e aprendizado.
+- /engenharia-ia/: práticas de engenharia com agentes, MCP, skills, testes e contexto, com evidências públicas.
 
 ## Restrições e governança
 - Português padrão e inglês por seleção local; sem rotas de idioma separadas.
@@ -21,3 +22,6 @@ Desenvolvedor full stack e estudante de Desenvolvimento de Software Multiplatafo
 - Atualizar informações a partir de fontes verificáveis; não usar contagens desatualizadas de ferramentas ou repositórios.
 - Preservar privacidade: não publicar dados pessoais desnecessários nem informações jurídicas identificáveis em capturas.
 - Manter sitemap, llms.txt, metadados e DESIGN.md alinhados com a implementação.
+
+## SEO e descoberta
+URL canônica atual: https://haimonvieira.vercel.app. Manter domínio, sitemap, robots, metadados por rota e JSON-LD coerentes. Não trocar para haimonvieira.com até verificar DNS e acesso público. Não tratar instalação de ferramenta como experiência profissional comprovada; não divulgar conteúdo de repositórios privados.

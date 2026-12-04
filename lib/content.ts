@@ -44,8 +44,8 @@ export const PROOF = [
 export const ABOUT = {
   title: t("Sobre meu trabalho", "About my work"),
   text: t(
-    "Escrevo back-end em Node.js, PHP e Java, monto interfaces com Tailwind e uso agentes de IA para revisar e depurar código. Aplico esse conhecimento em projetos próprios e em equipe.",
-    "I write back-end in Node.js, PHP and Java, build interfaces with Tailwind and use AI agents to review and debug code. I apply these skills to personal and team projects.",
+    "Desenvolvo aplicações full stack com Node.js, PHP, Java, React e Tailwind CSS. Também trabalho com agentes de IA, MCP, Agent Skills e automação para construir, revisar e testar software.",
+    "I build full-stack applications with Node.js, PHP, Java, React and Tailwind CSS. I also work with AI agents, MCP, Agent Skills and automation to build, review and test software.",
   ),
   textStrong: t("Curso Desenvolvimento de Software Multiplataforma na Fatec Registro e desenvolvo aplicações de ponta a ponta.", "I study Multiplatform Software Development at Fatec Registro and build applications end to end."),
   facts: [
@@ -108,7 +108,7 @@ export const CASES: Case[] = [
     rows: [
       { k: t("O quê", "What"), v: t("Meu setup de agente de IA documentado: cada skill e servidor MCP com origem, licença e instalação reproduzível.", "My AI agent setup, documented: every skill and MCP server with source, license and a reproducible install.") },
     ],
-    tags: ["Python", "MCP", "Agent Skills", "Shell"],
+    tags: ["Node.js", "Python", "OpenCode", "MCP", "Agent Skills", "Shell", "Plugins", "Hooks"],
     links: [{ label: t("Ver no GitHub", "See on GitHub"), href: "https://github.com/haimonvieira/agent-toolbox" }],
     stats: [],
   },
@@ -130,7 +130,7 @@ const p = (name: string, cats: string, kind: T, desc: T, tags: string[], links: 
 
 export const PROJECTS: P[] = [
   p("Mash · Conloq", "andamento backend frontend", t("Full stack · Fatec", "Full stack · Fatec"), t("Monitora a mosturação e o teste de iodo na cerveja artesanal. Sou PM e dev num time de 4.", "Tracks mashing and the iodine test in craft beer. I'm PM and dev on a team of 4."), ["Express 5", "MySQL", "JWT", "Tailwind", "OpenCV.js"], [["App", "https://frontend-a6u4.onrender.com"], ["Landing", "https://conloq.github.io/landing-page-conloq/"], ["GitHub", "https://github.com/conloq"]]),
-  p("MonitorCNJ", "andamento backend ia", t("Back-end · produção", "Back-end · production"), t("Acompanhamento processual para advogados autônomos, com alertas e pagamentos integrados.", "Case tracking for solo lawyers, with alerts and built-in payments."), ["PHP 8", "Tailwind v4", "Asaas", "PJe/CNJ"], [["Site", "https://monitorcnj.com/"]]),
+  p("MonitorCNJ", "andamento backend frontend", t("Full stack · produção", "Full stack · production"), t("Acompanhamento processual para advogados autônomos, com alertas e pagamentos integrados.", "Case tracking for solo lawyers, with alerts and built-in payments."), ["PHP 8", "Tailwind v4", "Asaas", "PJe/CNJ"], [["Site", "https://monitorcnj.com/"]]),
   p("Agent Toolbox", "ia", t("IA · pessoal", "AI · personal"), t("Setup de agentes de IA documentado, com origem, licença e instruções de instalação.", "Documented AI agent setup with source, license and installation instructions."), ["Python", "MCP", "Agent Skills", "Shell"], [["GitHub", "https://github.com/haimonvieira/agent-toolbox"]]),
   p("DSM · Fatec", "andamento estudos", t("Estudos · Fatec", "Studies · Fatec"), t("Materiais, exercícios e projetos do curso, do DSM1 ao DSM3, com o catálogo DSM Atlas.", "Course materials, exercises and projects from term 1 to 3, with the DSM Atlas catalog."), ["Node.js", "MongoDB", "Python", "Next.js"], [["Site", "https://haimonvieira.github.io/desenvolvimento-de-software-multiplataforma/"], ["GitHub", "https://github.com/haimonvieira/desenvolvimento-de-software-multiplataforma"]]),
   p("Fórum Hub", "backend", t("Back-end · ONE", "Back-end · ONE"), t("API REST de fórum com tópicos, cursos e usuários, login por token e documentação Swagger.", "Forum REST API with topics, courses and users, token login and Swagger docs."), ["Spring Boot", "Spring Security", "JWT", "PostgreSQL", "Flyway"], [["GitHub", "https://github.com/haimonvieira/challenge-forum-hub"], ["Demo", "https://vimeo.com/981529617"]]),
@@ -148,11 +148,22 @@ export const PROJECTS: P[] = [
   p("Número Secreto", "frontend", t("Front-end · Alura", "Front-end · Alura"), t("Jogo de adivinhar um número, praticando lógica e DOM com JavaScript.", "Guess-the-number game practicing logic and DOM with JavaScript."), ["HTML5", "CSS3", "JavaScript"], [["Site", "https://jogo-do-numero-secreto-pi-eight.vercel.app"], ["GitHub", "https://github.com/haimonvieira/jogo-numero-secreto"]]),
 ];
 
-export const STACK_ROWS: [string, string][][] = [
-  [["nodedotjs", "Node.js"], ["express", "Express"], ["php", "PHP"], ["openjdk", "Java"], ["springboot", "Spring Boot"], ["python", "Python"], ["mysql", "MySQL"], ["postgresql", "PostgreSQL"], ["mongodb", "MongoDB"], ["sequelize", "Sequelize"], ["jsonwebtokens", "JWT"], ["postman", "Postman"]],
-  [["javascript", "JavaScript"], ["typescript", "TypeScript"], ["tailwindcss", "Tailwind CSS"], ["html5", "HTML5"], ["css", "CSS"], ["ejs", "EJS"], ["git", "Git"], ["githubactions", "GitHub Actions"], ["claude", "Claude Code"], ["modelcontextprotocol", "MCP"], ["figma", "Figma"], ["vercel", "Vercel"]],
+export type StackGroup = { label: T; items: [string | null, string][]; proof: string };
+export const STACK_GROUPS: StackGroup[] = [
+  { label:t("Front-end","Front end"), items:[["html5","HTML5"],["css","CSS"],["javascript","JavaScript"],["typescript","TypeScript"],[null,"React"],["nextdotjs","Next.js"],["tailwindcss","Tailwind CSS"],["ejs","EJS"],[null,"GSAP"],[null,"Lenis"],[null,"WebGL"]], proof:"Portfólio · MonitorCNJ · Conloq" },
+  { label:t("Back-end e APIs","Back end & APIs"), items:[["nodedotjs","Node.js"],["express","Express"],["php","PHP"],["openjdk","Java"],["springboot","Spring Boot"],["python","Python"],[null,"REST APIs"],["swagger","Swagger / OpenAPI"]], proof:"MonitorCNJ · Conloq · Fórum Hub" },
+  { label:t("Banco de dados","Databases"), items:[["mysql","MySQL"],["postgresql","PostgreSQL"],["mongodb","MongoDB"],[null,"SQL"],["sequelize","Sequelize"],["mongoose","Mongoose"],["hibernate","JPA / Hibernate"],["flyway","Flyway"]], proof:"Conloq · Voll.med API · LiterAlura" },
+  { label:t("Segurança e testes","Security & testing"), items:[["springsecurity","Spring Security"],["jsonwebtokens","JWT"],[null,"Argon2id"],[null,"bcrypt"],[null,"CSRF"],[null,"PHPUnit"],["junit5","JUnit"],[null,"Playwright"]], proof:"MonitorCNJ · Conloq · Voll.med API" },
+  { label:t("DevOps e colaboração","DevOps & collaboration"), items:[["git","Git"],["github","GitHub"],["githubactions","GitHub Actions / CI/CD"],["gnubash","Shell"],["vercel","Vercel"],[null,"Render"],["postman","Postman"],["figma","Figma"]], proof:"Conloq · Agent Toolbox · Portfólio" },
+  { label:t("Engenharia com IA","AI engineering"), items:[[null,"OpenCode"],["claude","Claude Code"],[null,"Codex"],["modelcontextprotocol","MCP"],[null,"Agent Skills"],[null,"Hooks e plugins"],[null,"Graphify"],[null,"RTK"],[null,"Context engineering"],[null,"Evals"]], proof:"Agent Toolbox · Skills próprias" },
 ];
-
+export const AI_PRACTICES = [
+  {title:t("Agentes e automação","Agents & automation"),text:t("Uso OpenCode, Claude Code e Codex como ferramentas de engenharia: implementação, revisão, depuração e documentação com verificação humana.","I use OpenCode, Claude Code and Codex for implementation, review, debugging and documentation with human verification.")},
+  {title:t("MCP, skills e extensões","MCP, skills & extensions"),text:t("Organizo agentes com MCP, Agent Skills, plugins e hooks. Crio skills com referências, procedimentos e avaliações de ativação, incluindo estudos de programação e revisão de privacidade no código.","I organize agents with MCP, Agent Skills, plugins and hooks. I build skills with references, procedures and activation evaluations, including programming studies and code privacy review.")},
+  {title:t("Contexto e memória","Context & memory"),text:t("Exploro Graphify para navegação de bases de código e grafos de conhecimento, RTK para redução de saídas de terminal e estratégias de memória e gestão de contexto de agentes.","I explore Graphify for code navigation and knowledge graphs, RTK for reducing terminal output, and agent memory and context management strategies.")},
+  {title:t("Qualidade e governança","Quality & governance"),text:t("No Agent Toolbox, documento instalação reproduzível, origem e versões de ferramentas, validação de configurações, testes e integração contínua. A IA apoia o trabalho, mas não substitui os critérios de aceitação.","In Agent Toolbox, I document reproducible installation, tool provenance and versions, configuration validation, tests and continuous integration. AI supports the work but does not replace acceptance criteria.")},
+  {title:t("Machine learning e visão computacional","Machine learning & computer vision"),text:t("Estudos de algoritmos de aprendizado de máquina em Java no SENAI e prova de conceito com OpenCV.js no projeto Conloq.","Studies of machine learning algorithms in Java at SENAI and an OpenCV.js proof of concept in Conloq.")},
+];
 export const PATH = [
   { yr: t("2020 – 2022", "2020 – 2022"), h: t("Planilhas tributárias", "Tax spreadsheets"), p: t("Cálculos em Excel na atividade da família.", "Excel calculations for the family business.") },
   { yr: t("2023", "2023"), h: t("Primeiros repositórios", "First repositories"), p: t("Projetos em HTML, CSS e JavaScript.", "HTML, CSS and JavaScript projects.") },
@@ -165,7 +176,7 @@ export const SECTIONS = {
   about: { n: "01", label: t("Sobre", "About") },
   work: { n: "02", label: t("Projetos", "Work"), title: t("Projetos selecionados", "Selected work"), lead: t("Três projetos que mostram como eu trabalho: um em produção, um em equipe e um sobre IA.", "Three projects that show how I work: one in production, one with a team, one about AI.") },
   all: t("Todos os projetos", "All projects"),
-  stack: { n: "03", label: t("Stack", "Stack"), title: t("Stack do dia a dia", "Day-to-day stack"), lead: t("O que uso para colocar projetos no ar, do banco de dados ao agente de IA.", "What I use to ship, from the database to the AI agent.") },
+  stack: { n: "03", label: t("Stack", "Stack"), title: t("Competências e tecnologias", "Skills & technologies"), lead: t("Ferramentas e práticas que aplico no desenvolvimento de software, com exemplos de projetos e estudos.", "Tools and practices I apply in software development, with examples from projects and studies.") },
   github: { n: "04", label: t("GitHub", "GitHub"), title: t("Código aberto", "Open source"), lead: t("Repositórios públicos para explorar código, documentação e decisões técnicas.", "Public repositories to explore code, documentation and technical decisions.") },
   path: { n: "05", label: t("Trajetória", "Path"), title: t("Como cheguei aqui", "How I got here") },
   call: { l1: t("Vamos conversar", "Let’s talk"), l2: t("sobre tecnologia.", "about technology."), lead: t("Estágio, vaga júnior ou um projeto para conversar: escreva que eu respondo.", "Internship, junior role or a project to talk about: write and I'll reply.") },

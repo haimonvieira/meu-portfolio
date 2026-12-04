@@ -16,7 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Tx, useLang } from "@/components/providers";
-import { ABOUT, CASES, FILTERS, PATH, PROJECTS, PROOF, SECTIONS, STACK_ROWS, type T } from "@/lib/content";
+import { ABOUT, CASES, FILTERS, PATH, PROJECTS, PROOF, SECTIONS, STACK_GROUPS, type T } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 const wrap = "mx-auto w-full max-w-[1440px] px-5 md:px-10";
@@ -292,22 +292,15 @@ export function Stack() {
         <SectionHead n={SECTIONS.stack.n} label={SECTIONS.stack.label} title={SECTIONS.stack.title} lead={SECTIONS.stack.lead} id="t-stack" />
       </div>
       <div className={cn(wrap,"grid gap-0 border-y sm:grid-cols-2 lg:grid-cols-3")}>
-        {[
-          {label:{pt:"Back-end",en:"Back end"}, items:STACK_ROWS[0].slice(0,6), proof:"MonitorCNJ · Conloq · Fórum Hub"},
-          {label:{pt:"Banco de dados",en:"Databases"},items:STACK_ROWS[0].slice(6,10),proof:"Conloq · Voll.med API"},
-          {label:{pt:"Front-end",en:"Front end"},items:STACK_ROWS[1].slice(0,6),proof:"MonitorCNJ · AluraBooks"},
-          {label:{pt:"Qualidade e entrega",en:"Quality & delivery"},items:STACK_ROWS[1].filter(x=>["git","githubactions","vercel"].includes(x[0])),proof:"Conloq · Agent Toolbox"},
-          {label:{pt:"Engenharia com IA",en:"AI engineering"},items:STACK_ROWS[1].filter(x=>["claude","modelcontextprotocol"].includes(x[0])),proof:"Agent Toolbox"},
-          {label:{pt:"Ferramentas",en:"Tools"},items:[STACK_ROWS[0][11],STACK_ROWS[1][10]],proof:"APIs · protótipos"},
-        ].map(g=><div key={g.label.pt} className="border-b p-5 sm:p-6 lg:border-r">
+        {STACK_GROUPS.map(g=><div key={g.label.pt} className="border-b p-5 sm:p-6 lg:border-r">
           <h3 className="mb-4 text-xl font-semibold"><Tx t={g.label}/></h3>
-          <ul className="flex flex-wrap gap-x-4 gap-y-3">{g.items.map(([slug,name])=><li key={slug} className="flex items-center gap-2 text-sm">
+          <ul className="flex flex-wrap gap-x-4 gap-y-3">{g.items.map(([slug,name])=><li key={name} className="flex items-center gap-2 text-sm">
             {/* eslint-disable-next-line @next/next/no-img-element -- SVG local */}
-            <img src={`/assets/icons/${slug}.svg`} width={20} height={20} alt="" className="tech-icon size-5"/>{name}</li>)}</ul>
+            {slug ? <img src={`/assets/icons/${slug}.svg`} width={20} height={20} alt="" className="tech-icon size-5"/> : <Code aria-hidden className="size-5 text-muted-foreground"/>}{name}</li>)}</ul>
           <p className="mt-4 text-sm text-muted-foreground">{g.proof}</p>
         </div>)}
       </div>
-      <div className={cn(wrap,"mt-6")}><Link href="/laboratorio/" className={cn(buttonVariants({variant:"outline"}),"h-12")}><Tx t={{pt:"Laboratório de IA e engenharia",en:"AI and engineering lab"}} /> <ArrowUpRight aria-hidden /></Link></div>
+      <div className={cn(wrap,"mt-6")}><Link href="/engenharia-ia/" className={cn(buttonVariants({variant:"outline"}),"h-12")}><Tx t={{pt:"Como trabalho com agentes de IA",en:"How I work with AI agents"}} /> <ArrowUpRight aria-hidden /></Link></div>
     </section>
   );
 }

@@ -4,15 +4,18 @@ import { notFound } from "next/navigation";
 import { InnerPage } from "@/components/site/inner-page";
 import { studies } from "@/lib/case-studies";
 import { Tx } from "@/components/providers";
-import { CV } from "@/lib/content";
+import { CV, SITE } from "@/lib/content";
+import { pageMetadata, breadcrumbJsonLd, NAME } from "@/lib/seo";
 export function generateStaticParams(){return studies.map(s=>({slug:s.slug}))}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
  const {slug}=await params; const s=studies.find(x=>x.slug===slug);
- return s?{title:s.case.name+" | Haimon Cugler Vieira",description:s.summary.pt,alternates:{canonical:"/projetos/"+s.slug+"/"}}:{};
+ return s ? pageMetadata("/projetos/"+s.slug+"/", s.case.name+" – estudo de caso", s.summary.pt+" Projeto de "+NAME+". Tecnologias: "+s.case.tags.join(", ")+".", s.case.image) : {};
 }
 export default async function Page({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;const s=studies.find(x=>x.slug===slug);if(!s)notFound();
  return <InnerPage label={{pt:"Estudo de caso",en:"Case study"}} title={{pt:s.case.name,en:s.case.name}} lead={s.summary}>
+   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbJsonLd([{name:"Início",path:"/"},{name:"Projetos",path:"/projetos/"},{name:s.case.name,path:"/projetos/"+slug+"/"}])).replace(/</g,"\\u003c")}}/>
+   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"CreativeWork",name:s.case.name,description:s.summary.pt,url:SITE+"/projetos/"+slug+"/",contributor:{"@type":"Person","@id":SITE+"/#person",name:NAME},keywords:s.case.tags,inLanguage:"pt-BR"}).replace(/</g,"\\u003c")}}/>
    <div className="grid gap-8 lg:grid-cols-[1fr_340px] lg:gap-16">
     <div>
       {s.case.image && <figure className="mb-8 overflow-hidden rounded-xl border bg-card">

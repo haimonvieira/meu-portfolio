@@ -4,9 +4,9 @@
 
 ## Perfil
 - Back-end: Node.js, Express, PHP 8, Java (Spring Boot), Python; APIs RESTful, JWT, Argon2.
-- Front-end: HTML, CSS, JavaScript, TypeScript, EJS, Tailwind CSS.
+- Front-end: HTML, CSS, JavaScript, TypeScript, React, Next.js, EJS, Tailwind CSS, GSAP, Lenis e WebGL.
 - Banco de dados: MySQL, MongoDB, PostgreSQL, Sequelize.
-- IA no dia a dia: Claude Code, OpenCode, MCP (Model Context Protocol), Agent Skills; CI/CD com GitHub Actions.
+- IA no desenvolvimento: OpenCode, Claude Code, Codex, MCP (Model Context Protocol), Agent Skills, plugins, hooks, avaliações de skills, gestão de contexto e experimentação com Graphify e RTK; CI/CD com GitHub Actions.
 - Idiomas: português (nativo), inglês (intermediário), espanhol (básico).
 
 ## Projetos
@@ -27,6 +27,7 @@
 - [LinkedIn](https://www.linkedin.com/in/haimonvieira)
 
 ## Estudos de caso
+- [Engenharia com IA](https://haimonvieira.vercel.app/engenharia-ia/): métodos, ferramentas e evidências de uso de agentes.
 - [MonitorCNJ](https://haimonvieira.vercel.app/projetos/monitorcnj/)
 - [Conloq](https://haimonvieira.vercel.app/projetos/conloq/)
 - [Agent Toolbox](https://haimonvieira.vercel.app/projetos/agent-toolbox/)
