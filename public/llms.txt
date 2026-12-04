@@ -17,7 +17,7 @@
 - [LiterAlura](https://github.com/haimonvieira/challenge-literalura): busca livros na API Gutendex e guarda no PostgreSQL (Spring Boot, JPA).
 - [Voll.med API](https://github.com/haimonvieira/vollmed-api): API de clínica com login JWT, migrations e testes (Spring Boot, Flyway, JUnit).
 - [Java com Machine Learning](https://github.com/haimonvieira/machine-learning-senai): algoritmos de ML implementados em Java (curso SENAI, 40h).
-- [DSM · Fatec](https://haimonvieira.github.io/desenvolvimento-de-software-multiplataforma/): materiais e projetos do curso de Desenvolvimento de Software Multiplataforma.
+- [DSM · Fatec](https://dsm-atlas.haimonvieira.workers.dev/): materiais e projetos do curso de Desenvolvimento de Software Multiplataforma.
 - Front-end: [AluraBooks](https://haimonvieira.github.io/alurabooks/), [Como fazer seu site](https://como-fazer-seu-site.vercel.app), [Decodificador de Texto](https://decodificador-de-texto-three-zeta.vercel.app), [Número Secreto](https://jogo-do-numero-secreto-pi-eight.vercel.app).
 - [Repositórios no GitHub](https://github.com/haimonvieira)
 
