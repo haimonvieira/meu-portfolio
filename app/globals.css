@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Tokens. Para mudar o site inteiro, troque só aqui:
+  fonte em --font-sans, cor de destaque em --primary, fundo em --background.
+*/
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.975 0.006 170);
+  --foreground: oklch(0.17 0.015 170);
+  --card: oklch(0.955 0.008 170);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.86 0.14 178);
+  --primary-foreground: oklch(0.2 0.04 190);
+  --secondary: oklch(0.93 0.01 170);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.93 0.01 170);
+  --muted-foreground: oklch(0.45 0.02 170);
+  --accent: oklch(0.93 0.01 170);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.58 0.2 25);
+  --border: oklch(0.87 0.012 170);
+  --input: oklch(0.87 0.012 170);
+  --ring: oklch(0.5 0.11 185);
+  --highlight: oklch(0.5 0.11 185); /* destaque usado como cor de texto */
+  --icon-filter: none;
+  --hero-a: oklch(0.93 0.05 190);
+  --hero-b: oklch(0.88 0.04 205);
+}
+
+.dark {
+  --background: oklch(0.15 0.012 170);
+  --foreground: oklch(0.97 0.006 170);
+  --card: oklch(0.185 0.014 170);
+  --popover: var(--card);
+  --secondary: oklch(0.23 0.016 170);
+  --muted: oklch(0.23 0.016 170);
+  --muted-foreground: oklch(0.72 0.015 170);
+  --accent: oklch(0.23 0.016 170);
+  --border: oklch(0.29 0.016 170);
+  --input: oklch(0.29 0.016 170);
+  --ring: oklch(0.88 0.15 178);
+  --primary: oklch(0.88 0.15 178);
+  --highlight: oklch(0.88 0.15 178);
+  --icon-filter: invert(1);
+  --hero-a: oklch(0.42 0.08 200);
+  --hero-b: oklch(0.3 0.06 210);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  [id] {
+    scroll-margin-top: 88px;
+  }
+}
+
+@layer components {
+  /* Títulos grandes no estilo gsap.com: peso médio, letras apertadas. */
+  .display {
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 0.9;
+    text-wrap: balance;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-highlight;
+  }
+  .line-mask {
+    display: block;
+    overflow: clip;
+    /* folga para a última letra, que passa da caixa por causa do espaçamento negativo */
+    padding: 0 0.12em 0.08em 0;
+    margin: 0 -0.12em -0.08em 0;
+  }
+  .tech-icon {
+    filter: var(--icon-filter);
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Troca de tema: a gota (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+[data-vt="return"]::view-transition-old(root) {
+  z-index: 2;
+}
+[data-vt="return"]::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* Faixas da stack */
+@keyframes belt {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.belt {
+  animation: belt var(--speed, 55s) linear infinite;
+}
+.belt-track:hover .belt {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .belt {
+    animation: none;
+  }
+}
+
+@layer base {
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
+}
+
+@media (prefers-reduced-motion: no-preference) { html.native-motion { scroll-behavior: smooth; } }

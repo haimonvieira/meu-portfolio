@@ -1,24 +1,17 @@
-# Meu Portfólio
+# Portfólio Next.js
 
-Portfólio pessoal de **Haimon Cugler Vieira**, desenvolvedor back-end e estudante de Desenvolvimento de Software Multiplataforma na Fatec Registro.
+Implementação principal do portfólio. O projeto Next.js fica diretamente na raiz. A versão HTML legada foi arquivada em uma pasta de backup externa.
 
-🔗 **[haimonvieira.vercel.app](https://haimonvieira.vercel.app)**
+## Desenvolvimento
+`npm install`
+`npm run dev`
 
-## Seções
+## Verificação
+`npm run lint`
+`npx tsc --noEmit`
+`npm run build`
 
-- **Sobre:** apresentação, áreas de atuação e projetos em andamento (Mash/Conloq, MonitorCNJ e DSM).
-- **Currículo:** formação, experiência, tecnologias e currículo em PDF.
-- **Portfólio:** projetos com filtros (em andamento, back-end, front-end e estudos).
-- **Contato:** mapa e formulário enviado via [FormSubmit](https://formsubmit.co).
+O build exporta HTML estático em `out/`. Para servir localmente: `python3 -m http.server 8000 --directory out`.
+Na Vercel, configurar Root Directory como a raiz do repositório (.) e usar o preset Next.js com export estático.
 
-## Tecnologias
-
-HTML, CSS e JavaScript puros, com ícones [Phosphor](https://phosphoricons.com) e fonte Poppins. Layout baseado no template vCard de [codewithsadee](https://github.com/codewithsadee/vcard-personal-portfolio).
-
-## Executar localmente
-
-Abra o `index.html` no navegador ou rode um servidor estático:
-
-```bash
-python -m http.server 8000
-```
+Conteúdo bilíngue em lib/content.ts e lib/case-studies.ts. Direção visual em DESIGN.md e contexto em PRODUCT.md. Não publicar informações inventadas nem dados privados.

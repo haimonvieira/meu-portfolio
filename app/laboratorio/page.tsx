@@ -1,0 +1,10 @@
+import type { Metadata } from "next";
+import { InnerPage } from "@/components/site/inner-page";
+import { Tx } from "@/components/providers";
+export const metadata:Metadata={title:"Laboratório | Haimon Cugler Vieira",description:"Experimentos de engenharia de software, agentes de IA e aprendizagem.",alternates:{canonical:"/laboratorio/"}};
+const entries=[
+ {name:"Agent Toolbox",pt:"Ambiente de agentes, ferramentas MCP e skills com documentação de instalação.",en:"Agent environment, MCP tools and skills with installation documentation.",href:"https://github.com/haimonvieira/agent-toolbox"},
+ {name:"Java + Machine Learning",pt:"Experimentos acadêmicos com árvore de decisão, KNN, Naive Bayes e outros algoritmos.",en:"Academic experiments with decision trees, KNN, Naive Bayes and other algorithms.",href:"https://github.com/haimonvieira/machine-learning-senai"},
+ {name:"DSM Atlas",pt:"Materiais de estudo e projetos de Desenvolvimento de Software Multiplataforma.",en:"Software development course materials and projects.",href:"https://haimonvieira.github.io/desenvolvimento-de-software-multiplataforma/"}
+];
+export default function Page(){return <InnerPage label={{pt:"Experimentos",en:"Experiments"}} title={{pt:"Laboratório",en:"Lab"}} lead={{pt:"Projetos em que estudo novas ferramentas, engenharia de software e inteligência artificial.",en:"Projects where I study new tools, software engineering and artificial intelligence."}}><div className="divide-y border-y">{entries.map((e,i)=><article key={e.name} className="grid gap-4 py-8 md:grid-cols-[70px_1fr_auto] md:items-start"><p className="eyebrow">{String(i+1).padStart(2,"0")}</p><div><h2 className="text-2xl font-semibold">{e.name}</h2><p className="mt-2 max-w-[60ch] text-muted-foreground"><Tx t={e}/></p></div><a href={e.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center rounded-md border px-4 hover:bg-card"><Tx t={{pt:"Explorar projeto",en:"Explore project"}}/> ↗</a></article>)}</div></InnerPage>}

@@ -1,0 +1,22 @@
+import { CASES, type T } from "./content";
+const t = (pt:string,en:string):T => ({pt,en});
+export const studies = [
+ {slug:"monitorcnj", case:CASES[0], summary:t("Acompanhamento processual para advogados autônomos.","Case tracking for solo lawyers."), details:[
+  {title:t("Minha responsabilidade","My role"),text:t("Desenvolvimento individual do produto, da interface à integração de pagamentos e acompanhamento de publicações.","Independent product development, from the interface to payment integration and publication tracking.")},
+  {title:t("Arquitetura","Architecture"),text:t("Aplicação PHP com interface em Tailwind CSS, integração com fontes jurídicas e serviços de pagamento. O fluxo transforma publicações em notificações por e-mail e WhatsApp.","PHP application with a Tailwind CSS interface, legal data sources and payment services. Publications are turned into email and WhatsApp notifications.")},
+  {title:t("Segurança e qualidade","Security and quality"),text:t("O projeto utiliza controles de sessão, proteção CSRF, cabeçalhos de segurança e testes PHPUnit. A privacidade dos dados jurídicos orienta as decisões de desenvolvimento.","The project uses session controls, CSRF protection, security headers and PHPUnit tests. Legal data privacy informs development decisions.")},
+  {title:t("Evolução","Next steps"),text:t("Aprofundar a automação do acompanhamento processual e estudar a integração de IA com revisão humana. Essas são direções de evolução, não funcionalidades confirmadas nesta página.","Explore deeper case-tracking automation and human-reviewed AI integration. These are future directions, not features confirmed here.")}
+ ]},
+ {slug:"conloq", case:CASES[1], summary:t("Software de apoio à mosturação e ao teste de iodo na produção de cerveja artesanal.","Software supporting mashing and iodine testing in craft brewing."), details:[
+  {title:t("Minha responsabilidade","My role"),text:t("Atuo como Product Manager e desenvolvedor em uma equipe de quatro pessoas, organizando as prioridades e contribuindo com código.","I work as product manager and developer on a team of four, organizing priorities and contributing code.")},
+  {title:t("Arquitetura","Architecture"),text:t("Back-end Express 5, Sequelize e MySQL, com autenticação JWT e Argon2id. A interface utiliza EJS e Tailwind.","Express 5 back end, Sequelize and MySQL, with JWT and Argon2id authentication. The interface uses EJS and Tailwind.")},
+  {title:t("Experimentação","Experimentation"),text:t("A prova de conceito com OpenCV.js explora o processamento de imagens aplicado ao teste de iodo.","The OpenCV.js proof of concept explores image processing for iodine testing.")},
+  {title:t("Trabalho em equipe","Team workflow"),text:t("Organização do trabalho com GitHub, sprints e automação de avisos via GitHub Actions. O projeto é acadêmico e continua em desenvolvimento.","Work organized with GitHub, sprints and automated notifications via GitHub Actions. This academic project remains in development.")}
+ ]},
+ {slug:"agent-toolbox", case:CASES[2], summary:t("Ferramentas e documentação para trabalhar com agentes de IA.","Tools and documentation for working with AI agents."), details:[
+  {title:t("Objetivo","Goal"),text:t("Organizar um ambiente de desenvolvimento com agentes, skills e servidores MCP de forma reproduzível, com instruções públicas de instalação.","Organize a reproducible agent development environment with skills and MCP servers and public installation instructions.")},
+  {title:t("Abordagem","Approach"),text:t("Documentar origem, licença e instalação das ferramentas. O repositório reúne recursos de apoio ao desenvolvimento em vez de depender de configurações dispersas.","Document tool origins, licenses and installation. The repository collects development resources instead of relying on scattered configurations.")},
+  {title:t("Aplicação","Application"),text:t("Os agentes apoiam tarefas como revisão de código, investigação de problemas e manutenção da documentação. O código e os resultados exigem validação humana.","Agents support code review, debugging and documentation maintenance. Code and results require human validation.")},
+  {title:t("Código aberto","Open source"),text:t("O repositório é a fonte para verificar o inventário, as instruções atuais e a evolução do projeto.","The repository is the source for the inventory, current instructions and project history.")}
+ ]}
+];
