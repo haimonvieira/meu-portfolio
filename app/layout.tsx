@@ -63,7 +63,7 @@ const jsonLd = {
 };
 
 // Aplica o tema salvo antes da primeira pintura (evita piscar).
-const themeScript = `try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");if(t==="dark")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}`;
+const themeScript = `(function(){var r=document.documentElement,t="system";try{var v=localStorage.getItem("theme");if(v==="dark"||v==="light")t=v}catch(e){}r.dataset.themeMode=t;r.classList.toggle("dark",t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches))})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { flushSync } from "react-dom";
 
-import { useEffect, useRef, useState } from "react";
-import { DownloadSimple, List, Moon, Sun, X } from "@phosphor-icons/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CaretDown, Check, Desktop, DownloadSimple, List, Moon, Sun, X } from "@phosphor-icons/react";
 import { buttonVariants } from "@/components/ui/button";
 import { Tx, useLang } from "@/components/providers";
 import { CV, NAV } from "@/lib/content";
@@ -11,35 +11,38 @@ import { cn } from "@/lib/utils";
 
 const iconBtn = cn(buttonVariants({ variant: "outline", size: "icon-lg" }), "size-11 bg-transparent");
 
+type ThemeMode = "system" | "light" | "dark";
+const resolveTheme = (mode: ThemeMode) => mode === "dark" || (mode === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+
 function ThemeToggle() {
   const { lang } = useLang();
   const btn = useRef<HTMLButtonElement>(null);
   const [dark, setDark] = useState(true);
+  const [mode, setMode] = useState<ThemeMode>("system");
+  const modeRef = useRef<ThemeMode>("system");
+  const [open, setOpen] = useState(false);
+  const group = useRef<HTMLDivElement>(null);
+  const menuBtn = useRef<HTMLButtonElement>(null);
   const active = useRef<ViewTransition | null>(null);
+  const version = useRef(0);
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- sincroniza com o tema aplicado antes da hidratação
-    setDark(document.documentElement.classList.contains("dark"));
-  }, []);
-
-  useEffect(() => () => active.current?.skipTransition(), []);
-
-  const toggle = () => {
+  const changeTheme = useCallback((next: boolean) => {
     const root = document.documentElement;
-    if (active.current) {
-      // Uma segunda interação não deve empilhar snapshots.
-      active.current.skipTransition();
-      return;
-    }
-    const next = !root.classList.contains("dark");
+    const request = ++version.current;
     let applied = false;
     const apply = () => {
-      if (applied) return;
+      if (applied || request !== version.current) return;
       applied = true;
       root.classList.toggle("dark", next);
       flushSync(() => setDark(next));
-      try { localStorage.setItem("theme", next ? "dark" : "light"); } catch {}
+      window.dispatchEvent(new Event("portfolio:theme-applied"));
     };
+    if (active.current) {
+      active.current.skipTransition();
+      apply();
+      return;
+    }
+    if (root.classList.contains("dark") === next) { setDark(next); return; }
     if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches || !btn.current || document.hidden) {
       apply();
       return;
@@ -64,6 +67,7 @@ function ThemeToggle() {
       apply();
       delete root.dataset.vt;
       for (const k of ["x", "y", "fall", "radius"]) root.style.removeProperty("--vt-" + k);
+      window.dispatchEvent(new Event("portfolio:theme-end"));
       return;
     }
     active.current = vt;
@@ -92,16 +96,79 @@ function ThemeToggle() {
         active.current = null;
         delete root.dataset.vt;
         for (const k of ["x", "y", "fall", "radius"]) root.style.removeProperty("--vt-" + k);
+        window.dispatchEvent(new Event("portfolio:theme-end"));
       }
     };
     void vt.finished.then(cleanup, cleanup);
-  };
+  }, []);
 
-  const label = dark ? (lang === "en" ? "Switch to light mode" : "Ativar modo claro") : lang === "en" ? "Switch to dark mode" : "Ativar modo escuro";
+  const choose = useCallback((next: ThemeMode, persist = true) => {
+    modeRef.current = next;
+    document.documentElement.dataset.themeMode = next;
+    setMode(next);
+    if (persist) { try { localStorage.setItem("theme", next); } catch {} }
+    changeTheme(resolveTheme(next));
+  }, [changeTheme]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const initial = root.dataset.themeMode;
+    const preference: ThemeMode = initial === "dark" || initial === "light" ? initial : "system";
+    modeRef.current = preference;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronize the pre-paint preference
+    setMode(preference);
+    setDark(root.classList.contains("dark"));
+    const media = matchMedia("(prefers-color-scheme: dark)");
+    const onSystem = () => { if (modeRef.current === "system") changeTheme(media.matches); };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== "theme" && e.key !== null) return;
+      choose(e.newValue === "light" || e.newValue === "dark" ? e.newValue : "system", false);
+    };
+    media.addEventListener("change", onSystem);
+    window.addEventListener("storage", onStorage);
+    return () => { media.removeEventListener("change", onSystem); window.removeEventListener("storage", onStorage); active.current?.skipTransition(); };
+  }, [changeTheme, choose]);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: PointerEvent) => { if (!group.current?.contains(e.target as Node)) setOpen(false); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); menuBtn.current?.focus(); } };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", key); };
+  }, [open]);
+
+  const en = lang === "en";
+  const label = dark ? (en ? "Switch to light mode" : "Ativar modo claro") : en ? "Switch to dark mode" : "Ativar modo escuro";
+  const options = [
+    { id: "system" as const, icon: Desktop, name: en ? "Device" : "Dispositivo", desc: en ? "Follow system appearance" : "Seguir o tema do sistema" },
+    { id: "light" as const, icon: Sun, name: en ? "Light" : "Claro", desc: en ? "Always light" : "Sempre claro" },
+    { id: "dark" as const, icon: Moon, name: en ? "Dark" : "Escuro", desc: en ? "Always dark" : "Sempre escuro" },
+  ];
+  const current = options.find(o => o.id === mode)!;
   return (
-    <button ref={btn} type="button" onClick={toggle} aria-label={label} title={label} className={iconBtn}>
-      {dark ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
-    </button>
+    <div ref={group} className="relative flex shrink-0 items-center rounded-lg border border-border" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
+      <button ref={btn} type="button" onClick={() => choose(document.documentElement.classList.contains("dark") ? "light" : "dark")} aria-label={label} title={label}
+        className="relative grid size-11 place-items-center rounded-l-lg transition-colors hover:bg-accent">
+        {dark ? <Sun aria-hidden className="size-[18px]" /> : <Moon aria-hidden className="size-[18px]" />}
+        {mode === "system" && <span aria-hidden className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-highlight" />}
+      </button>
+      <button ref={menuBtn} type="button" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-controls="theme-options"
+        aria-label={en ? "Theme options" : "Opções de tema"} title={current.name}
+        className="grid h-11 w-11 place-items-center rounded-r-lg border-l transition-colors hover:bg-accent">
+        <CaretDown aria-hidden className={cn("size-4 transition-transform", open && "rotate-180")} />
+      </button>
+      {open && <div id="theme-options" role="group" aria-label={en ? "Appearance" : "Aparência"} className="absolute right-[-100px] top-[calc(100%+8px)] z-[60] w-60 rounded-xl border bg-popover p-2 shadow-lg sm:right-0">
+        <p className="px-3 pb-2 pt-1 text-xs font-medium text-muted-foreground">{en ? "Appearance" : "Aparência"}</p>
+        {options.map(o => <button key={o.id} type="button" aria-pressed={mode === o.id}
+          onClick={() => { setOpen(false); menuBtn.current?.focus({preventScroll:true}); choose(o.id); }}
+          className={cn("flex min-h-12 w-full items-center gap-3 rounded-md px-3 py-2 text-left hover:bg-accent", mode === o.id && "bg-accent")}>
+          <o.icon aria-hidden className="size-5 shrink-0" />
+          <span className="min-w-0 flex-1"><span className="block text-sm font-medium">{o.name}</span><span className="block text-xs text-muted-foreground">{o.desc}</span></span>
+          {mode === o.id && <Check aria-hidden className="size-4 text-highlight" />}
+        </button>)}
+      </div>}
+    </div>
   );
 }
 
@@ -148,7 +215,7 @@ export function Header() {
               {/* eslint-disable-next-line @next/next/no-img-element -- small static brand mark */}
               <img src="/assets/brand-hv.png" alt="" width={40} height={40} className="size-10 object-contain" />
             </span>
-            Haimon
+            <span className="sr-only min-[360px]:not-sr-only">Haimon</span>
           </Link>
           <nav aria-label={en ? "Main" : "Principal"} className="ml-4 hidden gap-1 lg:flex">
             {NAV.map((n) => (
@@ -157,7 +224,7 @@ export function Header() {
               </Link>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
             <ThemeToggle />
             <button
               type="button"

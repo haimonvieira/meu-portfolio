@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowDown } from "@phosphor-icons/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowDown, Waves } from "@phosphor-icons/react";
 import { buttonVariants } from "@/components/ui/button";
 import { Tx, useLang } from "@/components/providers";
 import { CV, HERO, type T } from "@/lib/content";
@@ -22,14 +22,14 @@ col+=lite*(c*.22+max(w,0.)*.45)*(.35+uv.y*.65);
 col*=1.-.4*(1.-L*.75)*length(uv-vec2(.5,.65));gl_FragColor=vec4(col,1.);}`;
 
 /** Superfície de água que reage ao mouse. Sem WebGL ou com "reduzir movimento", fica o degradê do CSS. */
-function Water() {
+function Water({ onUnavailable }: { onUnavailable: () => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const cv = ref.current;
     if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const gl = cv.getContext("webgl", { antialias: false, alpha: false });
-    if (!gl) return;
+    if (!gl) { onUnavailable(); return; }
     const sh = (type: number, src: string) => {
       const s = gl.createShader(type)!;
       gl.shaderSource(s, src);
@@ -37,10 +37,14 @@ function Water() {
       return s;
     };
     const pr = gl.createProgram()!;
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
-    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG));
+    const vertex = sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}");
+    const fragment = sh(gl.FRAGMENT_SHADER, FRAG);
+    gl.attachShader(pr, vertex);
+    gl.attachShader(pr, fragment);
     gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
+    gl.deleteShader(vertex);
+    gl.deleteShader(fragment);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { gl.deleteProgram(pr); onUnavailable(); return; }
     gl.useProgram(pr);
     const buffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -51,7 +55,7 @@ function Water() {
     const uR = gl.getUniformLocation(pr, "r"), uT = gl.getUniformLocation(pr, "t"), uD = gl.getUniformLocation(pr, "d"), uL = gl.getUniformLocation(pr, "L");
 
     const drops = new Float32Array(32).fill(-99);
-    let di = 0, last = 0, visible = true, raf = 0;
+    let di = 0, last = 0, visible = true, raf = 0, lastDraw = -Infinity, transitioning = false;
     const t0 = performance.now();
     const now = () => (performance.now() - t0) / 1000;
     const drop = (cx: number, cy: number, amp: number) => {
@@ -60,61 +64,78 @@ function Water() {
     };
     const host = cv.parentElement!;
     const move = (e: PointerEvent) => {
-      if (performance.now() - last > 140) {
+      if (e.pointerType !== "touch" && performance.now() - last > 140) {
         last = performance.now();
         drop(e.clientX, e.clientY, 0.35);
       }
     };
-    const down = (e: PointerEvent) => drop(e.clientX, e.clientY, 1.1);
+    const down = (e: PointerEvent) => { if (!(e.target as Element).closest("button,a")) drop(e.clientX, e.clientY, 1.1); };
     host.addEventListener("pointermove", move);
     host.addEventListener("pointerdown", down);
     const size = () => {
-      const dpr = Math.min(devicePixelRatio, 1.5);
-      cv.width = cv.clientWidth * dpr;
-      cv.height = cv.clientHeight * dpr;
+      // Cap internal resolution; the fluid texture does not need native device pixels.
+      const dpr = Math.min(devicePixelRatio, 1, Math.sqrt(420000 / Math.max(1, cv.clientWidth * cv.clientHeight)));
+      cv.width = Math.max(1, Math.round(cv.clientWidth * dpr));
+      cv.height = Math.max(1, Math.round(cv.clientHeight * dpr));
       gl.viewport(0, 0, cv.width, cv.height);
     };
     size();
     addEventListener("resize", size);
-    const frame = () => {
-      raf = 0;
-      if (!visible || document.hidden) return;
+    const draw = () => {
       gl.uniform2f(uR, cv.width, cv.height);
       gl.uniform1f(uT, now());
       gl.uniform1f(uL, document.documentElement.classList.contains("dark") ? 0 : 1);
       gl.uniform4fv(uD, drops);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (cv.dataset.ready !== "true") cv.dataset.ready = "true";
+    };
+    const frame = (time: number) => {
+      raf = 0;
+      if (!visible || document.hidden || transitioning) return;
+      if (time - lastDraw >= 1000 / 30) { draw(); lastDraw = time; }
       raf = requestAnimationFrame(frame);
     };
+    const resume = () => { if (visible && !document.hidden && !transitioning && !raf) raf = requestAnimationFrame(frame); };
+    const pause = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
     const io = new IntersectionObserver(([e]) => {
-      const was = visible;
       visible = e.isIntersecting;
-      if (visible && !was && !raf) raf = requestAnimationFrame(frame);
+      if (visible) resume(); else pause();
     });
     io.observe(cv);
-    const onVis = () => {
-      if (!document.hidden && visible && !raf) raf = requestAnimationFrame(frame);
-    };
+    const onVis = () => { if (document.hidden) pause(); else resume(); };
+    const onStart = () => { transitioning = true; pause(); };
+    const onApplied = () => { if (visible && !document.hidden) draw(); };
+    const onEnd = () => { transitioning = false; resume(); };
+    const onLost = (e: Event) => { e.preventDefault(); pause(); onUnavailable(); };
     document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("portfolio:theme-start", onStart);
+    window.addEventListener("portfolio:theme-applied", onApplied);
+    window.addEventListener("portfolio:theme-end", onEnd);
+    cv.addEventListener("webglcontextlost", onLost);
     const first = setTimeout(() => {
       const b = cv.getBoundingClientRect();
       drop(b.left + b.width * 0.62, b.top + b.height * 0.4, 1);
     }, 400);
     raf = requestAnimationFrame(frame);
     return () => {
-      cancelAnimationFrame(raf);
+      pause();
       clearTimeout(first);
       io.disconnect();
       removeEventListener("resize", size);
       document.removeEventListener("visibilitychange", onVis);
+      window.removeEventListener("portfolio:theme-start", onStart);
+      window.removeEventListener("portfolio:theme-applied", onApplied);
+      window.removeEventListener("portfolio:theme-end", onEnd);
+      cv.removeEventListener("webglcontextlost", onLost);
+      delete cv.dataset.ready;
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerdown", down);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(pr);
     };
-  }, []);
+  }, [onUnavailable]);
 
-  return <canvas ref={ref} aria-hidden className="absolute inset-0 size-full" />;
+  return <canvas ref={ref} aria-hidden className="pointer-events-none absolute inset-0 size-full opacity-0 data-[ready=true]:opacity-100" />;
 }
 
 /** Quebra um texto em letras dentro de máscaras, para a animação de entrada do GSAP. */
@@ -138,16 +159,56 @@ export function Chars({ t, className }: { t: T; className?: string }) {
 }
 
 export function Hero() {
-  const [water, setWater] = useState(false);
+  const [water, setWater] = useState(true);
+  const [ready, setReady] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
+  const markUnavailable = useCallback(() => setUnavailable(true), []);
+  useEffect(() => {
+    const media = matchMedia("(prefers-reduced-motion: reduce)");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronize the stored browser preference
+    setReduced(media.matches);
+    try { setWater(localStorage.getItem("water-effect") !== "off"); } catch {}
+    const onMotion = () => setReduced(media.matches);
+    const onStorage = (e: StorageEvent) => { if (e.key === "water-effect") setWater(e.newValue !== "off"); };
+    media.addEventListener("change", onMotion);
+    window.addEventListener("storage", onStorage);
+    // Start decorative GPU work after initial content paint.
+    const timer = window.setTimeout(() => setReady(true), 450);
+    return () => { clearTimeout(timer); media.removeEventListener("change", onMotion); window.removeEventListener("storage", onStorage); };
+  }, []);
+  const enabled = water && !reduced && !unavailable;
+  const toggleWater = () => {
+    const next = !water;
+    setWater(next);
+    try { localStorage.setItem("water-effect", next ? "on" : "off"); } catch {}
+  };
   return (
     <section
       aria-labelledby="t-hero"
       className="relative grid md:min-h-[min(650px,calc(100svh-110px))] content-center overflow-hidden"
       style={{ background: "radial-gradient(120% 80% at 70% 0%, var(--hero-a), transparent 60%), linear-gradient(180deg, var(--hero-b), var(--background) 92%)" }}
     >
-      {water && <Water />}
+      {ready && enabled && <Water onUnavailable={markUnavailable} />}
+      {ready && enabled && <div aria-hidden className="pointer-events-none absolute inset-0" style={{background:"linear-gradient(180deg, color-mix(in oklch, var(--background) 36%, transparent), color-mix(in oklch, var(--background) 58%, transparent) 70%, var(--background))"}}/>}
       <div className="pointer-events-none relative mx-auto w-full max-w-[1440px] px-5 py-12 md:px-10 md:py-16 [&_a]:pointer-events-auto">
-        <p className="mb-4 text-base font-semibold tracking-tight md:text-xl">Haimon Cugler Vieira</p>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 md:mb-4">
+          <p className="text-base font-semibold tracking-tight md:text-xl">Haimon Cugler Vieira</p>
+          <div className="pointer-events-auto flex flex-col items-start gap-1 md:items-end">
+            <button type="button" role="switch" aria-checked={enabled} aria-describedby="water-hint" disabled={reduced || unavailable}
+              onClick={toggleWater} className="flex min-h-11 items-center gap-2.5 rounded-full border border-border bg-background/95 px-3.5 py-2 text-sm font-medium text-foreground shadow-sm backdrop-blur-sm hover:bg-card disabled:cursor-default">
+              <Waves aria-hidden className="size-5 text-highlight"/>
+              <Tx t={{pt:"Água interativa",en:"Interactive water"}}/>
+              <span aria-hidden className={cn("relative h-5 w-9 shrink-0 rounded-full border border-border transition-colors",enabled ? "bg-primary" : "bg-muted")}>
+                <span className={cn("absolute left-0.5 top-0.5 size-3.5 rounded-full transition-transform",enabled ? "translate-x-4 bg-primary-foreground" : "translate-x-0 bg-muted-foreground")}/>
+              </span>
+              <span aria-hidden className="text-xs text-muted-foreground"><Tx t={enabled ? {pt:"Ativa",en:"On"} : {pt:"Pausada",en:"Off"}}/></span>
+            </button>
+            <p id="water-hint" className="text-xs font-medium text-foreground">
+              <Tx t={reduced ? {pt:"Pausada pela preferência de movimento",en:"Paused by motion preference"} : unavailable ? {pt:"Efeito indisponível neste dispositivo",en:"Effect unavailable on this device"} : enabled ? {pt:"Interaja com a água ou pause o efeito",en:"Interact with the water or pause the effect"} : {pt:"Ative para interagir com a água",en:"Enable to interact with the water"}}/>
+            </p>
+          </div>
+        </div>
         <p data-hero-fade className="mb-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[13px] text-muted-foreground">
           <span className="inline-flex items-center gap-2">
             <span className="size-2 rounded-full bg-primary shadow-[0_0_0_4px_color-mix(in_oklch,var(--primary)_25%,transparent)]" />
@@ -176,9 +237,7 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <button type="button" aria-pressed={water} onClick={() => setWater(v => !v)} className="pointer-events-auto mt-5 min-h-11 rounded-md border border-foreground/25 px-3 text-sm text-foreground hover:bg-background/60 motion-reduce:hidden">
-          <Tx t={water ? {pt:"Pausar efeito da água",en:"Pause water effect"} : {pt:"Ativar efeito da água",en:"Enable water effect"}} />
-        </button>
+
       </div>
     </section>
   );
