@@ -33,3 +33,9 @@ Editorial técnico com identidade aquática. Geist Sans para títulos e leitura,
 
 ## Marca pessoal
 Monograma HV aprovado pelo titular: iniciais geométricas, símbolo de código e onda turquesa. Utilizar brand-hv.png no cabeçalho, sobre superfície clara para contraste nos dois temas; brand-icon.svg como favicon. Preservar a proporção do símbolo.
+
+## Movimento e troca de tema
+- Lenis para rolagem suave com mouse e navegação por âncoras; toque nativo no mobile. GSAP ScrollTrigger anima a entrada de seções e projetos com deslocamento curto, sem esconder texto.
+- A gota da troca de tema utiliza keyframes CSS finitos (760 ms), com limpeza de estado, cancelamento em rolagem/resize e fallback sem animação. Nunca bloquear a rolagem para realizar a troca de tema.
+- Respeitar mudanças em prefers-reduced-motion em tempo real. Destruir a instância Lenis, listeners e contexto GSAP ao desmontar a página.
+- Testar trocas sucessivas, troca durante scroll, resize, teclado, persistência após reload, navegação entre rotas e movimento reduzido.

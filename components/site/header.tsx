@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { flushSync } from "react-dom";
 
 import { useEffect, useRef, useState } from "react";
 import { DownloadSimple, List, Moon, Sun, X } from "@phosphor-icons/react";
@@ -14,47 +15,86 @@ function ThemeToggle() {
   const { lang } = useLang();
   const btn = useRef<HTMLButtonElement>(null);
   const [dark, setDark] = useState(true);
+  const active = useRef<ViewTransition | null>(null);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- sincroniza com o tema aplicado antes da hidratação
     setDark(document.documentElement.classList.contains("dark"));
   }, []);
 
+  useEffect(() => () => active.current?.skipTransition(), []);
+
   const toggle = () => {
     const root = document.documentElement;
+    if (active.current) {
+      // Uma segunda interação não deve empilhar snapshots.
+      active.current.skipTransition();
+      return;
+    }
     const next = !root.classList.contains("dark");
+    let applied = false;
     const apply = () => {
+      if (applied) return;
+      applied = true;
       root.classList.toggle("dark", next);
-      setDark(next);
-      try {
-        localStorage.setItem("theme", next ? "dark" : "light");
-      } catch {}
+      flushSync(() => setDark(next));
+      try { localStorage.setItem("theme", next ? "dark" : "light"); } catch {}
     };
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!document.startViewTransition || calm || !btn.current) return apply();
+    if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches || !btn.current || document.hidden) {
+      apply();
+      return;
+    }
 
-    // A gota: cai do botão e se espalha (claro) ou volta para o botão (escuro).
     const b = btn.current.getBoundingClientRect();
     const x = b.left + b.width / 2;
     const y = b.top + b.height / 2;
     const fall = 34;
     const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y + fall, innerHeight - y)) + 20;
-    const drop = [`circle(0px at ${x}px ${y}px)`, `circle(12px at ${x}px ${y + fall}px)`, `circle(${r}px at ${x}px ${y + fall}px)`];
-    const falling = !next;
-    root.dataset.vt = falling ? "drop" : "return";
-    const vt = document.startViewTransition(apply);
-    vt.ready.then(() =>
-      root.animate(
-        { clipPath: falling ? drop : [...drop].reverse(), offset: falling ? [0, 0.22, 1] : [0, 0.78, 1] },
-        {
-          duration: 850,
-          easing: falling ? "cubic-bezier(.65,0,.25,1)" : "cubic-bezier(.55,0,.35,1)",
-          fill: "both",
-          pseudoElement: falling ? "::view-transition-new(root)" : "::view-transition-old(root)",
-        },
-      ),
-    );
-    vt.finished.finally(() => delete root.dataset.vt);
+    root.style.setProperty("--vt-x", x + "px");
+    root.style.setProperty("--vt-y", y + "px");
+    root.style.setProperty("--vt-fall", y + fall + "px");
+    root.style.setProperty("--vt-radius", r + "px");
+    root.dataset.vt = next ? "return" : "drop";
+
+    // Interrompe apenas a rolagem programática em curso, sem bloquear o usuário.
+    window.dispatchEvent(new Event("portfolio:theme-start"));
+    let vt: ViewTransition;
+    try { vt = document.startViewTransition(apply); }
+    catch {
+      apply();
+      delete root.dataset.vt;
+      for (const k of ["x", "y", "fall", "radius"]) root.style.removeProperty("--vt-" + k);
+      return;
+    }
+    active.current = vt;
+    const skip = () => vt.skipTransition();
+    const onKey = (e: KeyboardEvent) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) skip();
+    };
+    const onVisibility = () => { if (document.hidden) skip(); };
+    window.addEventListener("wheel", skip, { passive: true, capture: true });
+    window.addEventListener("touchmove", skip, { passive: true, capture: true });
+    window.addEventListener("resize", skip);
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("visibilitychange", onVisibility);
+    const timer = window.setTimeout(() => { skip(); apply(); }, 1400);
+    // ready pode rejeitar se a transição for cancelada ou não suportada.
+    void vt.ready.catch(() => {});
+    void vt.updateCallbackDone.catch(() => { apply(); });
+    const cleanup = () => {
+      clearTimeout(timer);
+      window.removeEventListener("wheel", skip, true);
+      window.removeEventListener("touchmove", skip, true);
+      window.removeEventListener("resize", skip);
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("visibilitychange", onVisibility);
+      if (active.current === vt) {
+        active.current = null;
+        delete root.dataset.vt;
+        for (const k of ["x", "y", "fall", "radius"]) root.style.removeProperty("--vt-" + k);
+      }
+    };
+    void vt.finished.then(cleanup, cleanup);
   };
 
   const label = dark ? (lang === "en" ? "Switch to light mode" : "Ativar modo claro") : lang === "en" ? "Switch to dark mode" : "Ativar modo escuro";

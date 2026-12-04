@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Header } from "./header";
 import { Footer } from "./contact";
+import { MotionLazy } from "./motion-lazy";
 import { Tx } from "@/components/providers";
 import type { T } from "@/lib/content";
 export function InnerPage({label,title,lead,children}:{label:T;title:T;lead:T;children:ReactNode}) {
@@ -17,5 +18,6 @@ export function InnerPage({label,title,lead,children}:{label:T;title:T;lead:T;ch
       {children}
     </main>
     <Footer/>
+    <MotionLazy/>
   </>;
 }

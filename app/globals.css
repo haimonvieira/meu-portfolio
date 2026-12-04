@@ -137,17 +137,33 @@ html.lenis body {
   scroll-behavior: auto !important;
 }
 
-/* Troca de tema: a gota (View Transitions API) */
-::view-transition-old(root),
-::view-transition-new(root) {
+/* A gota utiliza animações CSS finitas: sem Animation persistente via WAAPI. */
+html[data-vt]::view-transition,
+html[data-vt]::view-transition-group(root),
+html[data-vt]::view-transition-image-pair(root),
+html[data-vt]::view-transition-old(root),
+html[data-vt]::view-transition-new(root) {
+  pointer-events: none;
   animation: none;
   mix-blend-mode: normal;
 }
-[data-vt="return"]::view-transition-old(root) {
-  z-index: 2;
+html[data-vt="drop"]::view-transition-new(root) {
+  animation: theme-drop 760ms cubic-bezier(.65,0,.25,1) both;
 }
-[data-vt="return"]::view-transition-new(root) {
-  z-index: 1;
+html[data-vt="return"]::view-transition-old(root) {
+  z-index: 2;
+  animation: theme-return 760ms cubic-bezier(.55,0,.35,1) both;
+}
+html[data-vt="return"]::view-transition-new(root) { z-index: 1; }
+@keyframes theme-drop {
+  0% { clip-path: circle(0px at var(--vt-x) var(--vt-y)); }
+  22% { clip-path: circle(12px at var(--vt-x) var(--vt-fall)); }
+  100% { clip-path: circle(var(--vt-radius) at var(--vt-x) var(--vt-fall)); }
+}
+@keyframes theme-return {
+  0% { clip-path: circle(var(--vt-radius) at var(--vt-x) var(--vt-fall)); }
+  78% { clip-path: circle(12px at var(--vt-x) var(--vt-fall)); }
+  100% { clip-path: circle(0px at var(--vt-x) var(--vt-y)); }
 }
 
 /* Faixas da stack */
@@ -179,5 +195,3 @@ html.lenis body {
 @layer base {
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
 }
-
-@media (prefers-reduced-motion: no-preference) { html.native-motion { scroll-behavior: smooth; } }
